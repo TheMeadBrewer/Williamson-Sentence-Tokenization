@@ -1,6 +1,6 @@
 # Williamson Sentence Tokenization
 
-**Delta V17 · Rust · MIT**
+**Delta V17 · Rust · MIT** · [Read the paper and specification](WST_V17_1.0.md)
 
 WST groups prose into sentence-scale units and code into physical lines. It preserves the source bytes and records how each span relates to the preceding one. It needs no trained vocabulary.
 
