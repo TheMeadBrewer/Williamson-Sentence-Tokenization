@@ -1,0 +1,968 @@
+================================================================================
+WST / DELTA V17 vs. STOCK TIKTOKEN (o200k_base) - VERBATIM TOOL OUTPUT DUMP
+================================================================================
+Encoder binary:  .\target\release\delta_v17.exe
+Verifier binary: .\target\release\decode_denc_v17.exe
+Scratch folder:  scratch\paper_examples
+
+################################################################################
+CASE 1: SECTION 1.1 BOAT PASSAGE (STANDALONE, 52 BYTES, LF)
+################################################################################
+Input exact Python bytes repr:
+  b'The boat came back empty.\n\nThe boat came back\nempty.'
+Input raw hex:
+  0000:  54 68 65 20 62 6f 61 74 20 63 61 6d 65 20 62 61   |The boat came ba|
+  0010:  63 6b 20 65 6d 70 74 79 2e 0a 0a 54 68 65 20 62   |ck empty...The b|
+  0020:  6f 61 74 20 63 61 6d 65 20 62 61 63 6b 0a 65 6d   |oat came back.em|
+  0030:  70 74 79 2e                                       |pty.|
+
+--- [CMD] .\target\release\delta_v17.exe scratch\paper_examples\boat_lf.txt scratch\paper_examples\boat_lf.denc --mode prose --no-srp -v (exit=0) ---
+[STDERR]
+
+=== Semantic Restoration Protocol (SRP) ===
+File: scratch\paper_examples\boat_lf.txt
+Status: PASSTHROUGH (No SRP triggered)
+Raw \n Density: 0.000%
+===========================================
+
+[pipeline] Explicit CLI mode override: Prose
+[pipeline] input:  scratch\paper_examples\boat_lf.txt (52 bytes, 0.00 GB)
+[pipeline] output: scratch\paper_examples\boat_lf.denc
+[pipeline] mode:   Prose (reason: cli_override)
+[pipeline] config: chunk=2097152B, lookahead=4096B, workers=8, buffer_slots=64
+
+[pipeline] === ENCODE COMPLETE ===
+[pipeline] time:           0.001s
+[pipeline] input:          52 bytes (0.00 GB)
+[pipeline] output:         65 bytes
+[pipeline] ratio:          1.2500x
+[pipeline] throughput:     0.00 GB/s
+[pipeline] chunks:         1
+[pipeline] seam_fallbacks: 0 / 1 (0.0000%)
+[pipeline] tokens:         3
+[pipeline] bytes/token:    17.3
+[pipeline] tok/KB:         59.08
+
+--- [CMD] .\target\release\decode_denc_v17.exe --verify scratch\paper_examples\boat_lf.txt scratch\paper_examples\boat_lf.denc (exit=0) ---
+[STDOUT]
+
+DENC V17 — Decode Stats
+═══════════════════════════════════════════════════
+File: scratch\paper_examples\boat_lf.denc
+Records: 3
+Payload bytes: 52 (0.00 GB)
+Reconstructed bytes: 52 (0.00 GB)
+Decode time: 0.001s (0.00 GB/s)
+Bytes verdict: PASS — lossless
+Format verdict: PASS — strict format valid
+
+Mode Distribution:
+ Prose           3 100.0%
+ Code           0   0.0%
+ Entropic           0   0.0%
+
+Token Size Histogram:
+ 0 bytes :            0
+ 1–16 :            1
+ 17–32 :            2
+ 33–64 :            0
+ 65–128 :            0
+ 129–256 :            0
+ 257–512 :            0
+ 513–1024 :            0
+ 1025–2048 :            0
+ 2049–4096 :            0
+ 4097+ :            0
+ Max observed :           27 bytes
+
+Boundary Counters:
+ Newline boundaries :            0
+ Non-newline endings :            3
+ Forced splits :            0
+ Zero-length tokens :            0
+═══════════════════════════════════════════════════
+VERIFY BYTES:  PASS (52 bytes matched, sentinel 0xE0 confirmed)
+VERIFY FORMAT: PASS (strict lattice & cap invariants confirmed)
+[STDERR]
+
+[    0.0s]           3 records |   0.00 GB decoded |  0.00 GB/s | Prose: 100% Code: 0% Entropic: 0%
+
+--- [CMD] .\target\release\decode_denc_v17.exe --show-first 10 scratch\paper_examples\boat_lf.denc --pretty (exit=0) ---
+[STDOUT]
+
+TOKEN 0
+TYPE: Prose    | DELTA: 0 | NEWLINE: None | CONT: 0
+SIZE: 27 bytes
+
+ASCII:
+The boat came back empty.··
+
+HEX:
+54 68 65 20 62 6f 61 74 20 63 61 6d 65 20 62 61 
+63 6b 20 65 6d 70 74 79 2e 0a 0a 
+
+TOKEN 1
+TYPE: Prose    | DELTA: 2 | NEWLINE: None | CONT: 0
+SIZE: 19 bytes
+
+ASCII:
+The boat came back·
+
+HEX:
+54 68 65 20 62 6f 61 74 20 63 61 6d 65 20 62 61 
+63 6b 0a 
+
+TOKEN 2
+TYPE: Prose    | DELTA: 2 | NEWLINE: None | CONT: 0
+SIZE: 6 bytes
+
+ASCII:
+empty.
+
+HEX:
+65 6d 70 74 79 2e
+
+Complete DENC Wire File (65 bytes):
+  0000:  44 45 4e 43 01 00 00 1b 54 68 65 20 62 6f 61 74   |DENC....The boat|
+  0010:  20 63 61 6d 65 20 62 61 63 6b 20 65 6d 70 74 79   | came back empty|
+  0020:  2e 0a 0a 10 13 54 68 65 20 62 6f 61 74 20 63 61   |.....The boat ca|
+  0030:  6d 65 20 62 61 63 6b 0a 10 06 65 6d 70 74 79 2e   |me back...empty.|
+  0040:  e0                                                |.|
+
+Parsed DENC Record Table:
+  Rec# | TagHex (Bin)      | Type | Delta | NL | C | Len | SourceSpan      | Payload (Python bytes repr)
+  ------------------------------------------------------------------------------------------------------------
+     0 | 0x00   (00000000) |    0 |     0 |  0 | 0 |  27 | [     0..    27) | b'The boat came back empty.\n\n'
+     1 | 0x10   (00010000) |    0 |     2 |  0 | 0 |  19 | [    27..    46) | b'The boat came back\n'
+     2 | 0x10   (00010000) |    0 |     2 |  0 | 0 |   6 | [    46..    52) | b'empty.'
+
+--- Stock tiktoken (o200k_base) on Case 1 Boat Passage ---
+Encoding:            o200k_base (tiktoken v0.12.0, vocab=200,019)
+Call:                enc.encode_ordinary(raw.decode('utf-8'))
+Input bytes:         52 bytes
+Total BPE tokens:    13 tokens (4.00 B/tok)
+decode_bytes == raw: True
+
+Exact Token ID Sequence:
+  [976, 19736, 5831, 1602, 8213, 364, 976, 19736, 5831, 1602, 198, 6857, 13]
+
+Token-by-Token Breakdown (Idx | TokenID | ByteLen | RawBytes repr):
+    0 |     976 |  3 B | b'The'
+    1 |   19736 |  5 B | b' boat'
+    2 |    5831 |  5 B | b' came'
+    3 |    1602 |  5 B | b' back'
+    4 |    8213 |  6 B | b' empty'
+    5 |     364 |  3 B | b'.\n\n'
+    6 |     976 |  3 B | b'The'
+    7 |   19736 |  5 B | b' boat'
+    8 |    5831 |  5 B | b' came'
+    9 |    1602 |  5 B | b' back'
+   10 |     198 |  1 B | b'\n'
+   11 |    6857 |  5 B | b'empty'
+   12 |      13 |  1 B | b'.'
+
+Visual Pipe-Separated Subword View (\r and \n shown explicitly):
+  The| boat| came| back| empty|.\n
+  \n
+  |The| boat| came| back|\n
+  |empty|.
+
+################################################################################
+CASE 2: CARROLL 'THROUGH THE LOOKING-GLASS' (1871) - pg12.txt LINES 437-448
+################################################################################
+Source file:          txt-files.tar\txt-files\cache\epub\12\pg12.txt (196,539 bytes, BOM=False)
+1-indexed lines:      437..448 (12 lines: 9 nonempty, 3 blank)
+Byte span in pg12:    [19899 .. 20304) (405 bytes incl. line 448 EOL; 403 bytes without final EOL)
+
+Exact 12-line excerpt text (numbered lines with raw byte repr per line):
+  437 | b'She puzzled over this for some time, but at last a bright thought\r\n'
+  438 | b'struck her. \xe2\x80\x9cWhy, it\xe2\x80\x99s a Looking-glass book, of course! And if I hold\r\n'
+  439 | b'it up to a glass, the words will all go the right way again.\xe2\x80\x9d\r\n'
+  440 | b'\r\n'
+  441 | b'This was the poem that Alice read.\r\n'
+  442 | b'\r\n'
+  443 | b'JABBERWOCKY.\r\n'
+  444 | b'\r\n'
+  445 | b'\xe2\x80\x99Twas brillig, and the slithy toves\r\n'
+  446 | b'    Did gyre and gimble in the wabe;\r\n'
+  447 | b'All mimsy were the borogoves,\r\n'
+  448 | b'    And the mome raths outgrabe.\r\n'
+
+================================================================================
+CASE 2A-1: STANDALONE 12-LINE EXCERPT (NO TRAILING EOL ON LINE 448)
+================================================================================
+--- [CMD] .\target\release\delta_v17.exe scratch\paper_examples\carroll_12lines_no_final_eol.txt scratch\paper_examples\carroll_12lines_no_final_eol.denc --mode prose --no-srp -v (exit=0) ---
+[STDERR]
+
+=== Semantic Restoration Protocol (SRP) ===
+File: scratch\paper_examples\carroll_12lines_no_final_eol.txt
+Status: PASSTHROUGH (No SRP triggered)
+Raw \n Density: 0.000%
+===========================================
+
+[pipeline] Explicit CLI mode override: Prose
+[pipeline] input:  scratch\paper_examples\carroll_12lines_no_final_eol.txt (403 bytes, 0.00 GB)
+[pipeline] output: scratch\paper_examples\carroll_12lines_no_final_eol.denc
+[pipeline] mode:   Prose (reason: cli_override)
+[pipeline] config: chunk=2097152B, lookahead=4096B, workers=8, buffer_slots=64
+
+[pipeline] === ENCODE COMPLETE ===
+[pipeline] time:           0.001s
+[pipeline] input:          403 bytes (0.00 GB)
+[pipeline] output:         428 bytes
+[pipeline] ratio:          1.0620x
+[pipeline] throughput:     0.00 GB/s
+[pipeline] chunks:         1
+[pipeline] seam_fallbacks: 0 / 1 (0.0000%)
+[pipeline] tokens:         9
+[pipeline] bytes/token:    44.8
+[pipeline] tok/KB:         22.87
+
+--- [CMD] .\target\release\decode_denc_v17.exe --verify scratch\paper_examples\carroll_12lines_no_final_eol.txt scratch\paper_examples\carroll_12lines_no_final_eol.denc (exit=0) ---
+[STDOUT]
+
+DENC V17 — Decode Stats
+═══════════════════════════════════════════════════
+File: scratch\paper_examples\carroll_12lines_no_final_eol.denc
+Records: 9
+Payload bytes: 403 (0.00 GB)
+Reconstructed bytes: 403 (0.00 GB)
+Decode time: 0.001s (0.00 GB/s)
+Bytes verdict: PASS — lossless
+Format verdict: PASS — strict format valid
+
+Mode Distribution:
+ Prose           9 100.0%
+ Code           0   0.0%
+ Entropic           0   0.0%
+
+Token Size Histogram:
+ 0 bytes :            0
+ 1–16 :            1
+ 17–32 :            2
+ 33–64 :            4
+ 65–128 :            2
+ 129–256 :            0
+ 257–512 :            0
+ 513–1024 :            0
+ 1025–2048 :            0
+ 2049–4096 :            0
+ 4097+ :            0
+ Max observed :           82 bytes
+
+Boundary Counters:
+ Newline boundaries :            0
+ Non-newline endings :            9
+ Forced splits :            0
+ Zero-length tokens :            0
+═══════════════════════════════════════════════════
+VERIFY BYTES:  PASS (403 bytes matched, sentinel 0xE0 confirmed)
+VERIFY FORMAT: PASS (strict lattice & cap invariants confirmed)
+
+--- [CMD] .\target\release\decode_denc_v17.exe --show-first 20 scratch\paper_examples\carroll_12lines_no_final_eol.denc --pretty (exit=0) ---
+[STDOUT]
+
+TOKEN 0
+TYPE: Prose    | DELTA: 0 | NEWLINE: None | CONT: 0
+SIZE: 79 bytes
+
+ASCII:
+She puzzled over this for some time, but at last a bright thought··struck her. 
+
+HEX:
+53 68 65 20 70 75 7a 7a 6c 65 64 20 6f 76 65 72 
+20 74 68 69 73 20 66 6f 72 20 73 6f 6d 65 20 74 
+69 6d 65 2c 20 62 75 74 20 61 74 20 6c 61 73 74 
+20 61 20 62 72 69 67 68 74 20 74 68 6f 75 67 68 
+74 0d 0a 73 74 72 75 63 6b 20 68 65 72 2e 20 
+
+TOKEN 1
+TYPE: Prose    | DELTA: 1 | NEWLINE: None | CONT: 0
+SIZE: 48 bytes
+
+ASCII:
+···Why, it···s a Looking-glass book, of course! 
+
+HEX:
+e2 80 9c 57 68 79 2c 20 69 74 e2 80 99 73 20 61 
+20 4c 6f 6f 6b 69 6e 67 2d 67 6c 61 73 73 20 62 
+6f 6f 6b 2c 20 6f 66 20 63 6f 75 72 73 65 21 20 
+
+
+TOKEN 2
+TYPE: Prose    | DELTA: 1 | NEWLINE: None | CONT: 0
+SIZE: 82 bytes
+
+ASCII:
+And if I hold··it up to a glass, the words will all go the right way again.·······
+
+HEX:
+41 6e 64 20 69 66 20 49 20 68 6f 6c 64 0d 0a 69 
+74 20 75 70 20 74 6f 20 61 20 67 6c 61 73 73 2c 
+20 74 68 65 20 77 6f 72 64 73 20 77 69 6c 6c 20 
+61 6c 6c 20 67 6f 20 74 68 65 20 72 69 67 68 74 
+20 77 61 79 20 61 67 61 69 6e 2e e2 80 9d 0d 0a 
+0d 0a 
+
+TOKEN 3
+TYPE: Prose    | DELTA: 2 | NEWLINE: None | CONT: 0
+SIZE: 38 bytes
+
+ASCII:
+This was the poem that Alice read.····
+
+HEX:
+54 68 69 73 20 77 61 73 20 74 68 65 20 70 6f 65 
+6d 20 74 68 61 74 20 41 6c 69 63 65 20 72 65 61 
+64 2e 0d 0a 0d 0a 
+
+TOKEN 4
+TYPE: Prose    | DELTA: 2 | NEWLINE: None | CONT: 0
+SIZE: 16 bytes
+
+ASCII:
+JABBERWOCKY.····
+
+HEX:
+4a 41 42 42 45 52 57 4f 43 4b 59 2e 0d 0a 0d 0a 
+
+
+TOKEN 5
+TYPE: Prose    | DELTA: 2 | NEWLINE: None | CONT: 0
+SIZE: 39 bytes
+
+ASCII:
+···Twas brillig, and the slithy toves··
+
+HEX:
+e2 80 99 54 77 61 73 20 62 72 69 6c 6c 69 67 2c 
+20 61 6e 64 20 74 68 65 20 73 6c 69 74 68 79 20 
+74 6f 76 65 73 0d 0a 
+
+TOKEN 6
+TYPE: Prose    | DELTA: 2 | NEWLINE: None | CONT: 0
+SIZE: 38 bytes
+
+ASCII:
+    Did gyre and gimble in the wabe;··
+
+HEX:
+20 20 20 20 44 69 64 20 67 79 72 65 20 61 6e 64 
+20 67 69 6d 62 6c 65 20 69 6e 20 74 68 65 20 77 
+61 62 65 3b 0d 0a 
+
+TOKEN 7
+TYPE: Prose    | DELTA: 2 | NEWLINE: None | CONT: 0
+SIZE: 31 bytes
+
+ASCII:
+All mimsy were the borogoves,··
+
+HEX:
+41 6c 6c 20 6d 69 6d 73 79 20 77 65 72 65 20 74 
+68 65 20 62 6f 72 6f 67 6f 76 65 73 2c 0d 0a 
+
+TOKEN 8
+TYPE: Prose    | DELTA: 2 | NEWLINE: None | CONT: 0
+SIZE: 32 bytes
+
+ASCII:
+    And the mome raths outgrabe.
+
+HEX:
+20 20 20 20 41 6e 64 20 74 68 65 20 6d 6f 6d 65 
+20 72 61 74 68 73 20 6f 75 74 67 72 61 62 65 2e
+
+Parsed DENC Record Table (Standalone, no trailing EOL on line 448):
+  Rec# | TagHex (Bin)      | Type | Delta | NL | C | Len | SourceSpan      | Payload (Python bytes repr)
+  ------------------------------------------------------------------------------------------------------------
+     0 | 0x00   (00000000) |    0 |     0 |  0 | 0 |  79 | [     0..    79) | b'She puzzled over this for some time, but at last a bright thought\r\nstruck her. '
+     1 | 0x08   (00001000) |    0 |     1 |  0 | 0 |  48 | [    79..   127) | b'\xe2\x80\x9cWhy, it\xe2\x80\x99s a Looking-glass book, of course! '
+     2 | 0x08   (00001000) |    0 |     1 |  0 | 0 |  82 | [   127..   209) | b'And if I hold\r\nit up to a glass, the words will all go the right way again.\xe2\x80\x9d\r\n\r\n'
+     3 | 0x10   (00010000) |    0 |     2 |  0 | 0 |  38 | [   209..   247) | b'This was the poem that Alice read.\r\n\r\n'
+     4 | 0x10   (00010000) |    0 |     2 |  0 | 0 |  16 | [   247..   263) | b'JABBERWOCKY.\r\n\r\n'
+     5 | 0x10   (00010000) |    0 |     2 |  0 | 0 |  39 | [   263..   302) | b'\xe2\x80\x99Twas brillig, and the slithy toves\r\n'
+     6 | 0x10   (00010000) |    0 |     2 |  0 | 0 |  38 | [   302..   340) | b'    Did gyre and gimble in the wabe;\r\n'
+     7 | 0x10   (00010000) |    0 |     2 |  0 | 0 |  31 | [   340..   371) | b'All mimsy were the borogoves,\r\n'
+     8 | 0x10   (00010000) |    0 |     2 |  0 | 0 |  32 | [   371..   403) | b'    And the mome raths outgrabe.'
+
+--- Stock tiktoken (o200k_base) on Case 2A-1 (Standalone 12-line excerpt, no trailing EOL) ---
+Encoding:            o200k_base (tiktoken v0.12.0, vocab=200,019)
+Call:                enc.encode_ordinary(raw.decode('utf-8'))
+Input bytes:         403 bytes
+Total BPE tokens:    115 tokens (3.50 B/tok)
+decode_bytes == raw: True
+
+Exact Token ID Sequence:
+  [13684, 163477, 1072, 495, 395, 1236, 1058, 11, 889, 540, 2174, 261, 13712, 4525, 370, 689, 2851, 1335, 13, 966, 13903, 11, 480, 802, 261, 28788, 59851, 456, 2392, 11, 328, 4165, 0, 1958, 538, 357, 5060, 370, 278, 869, 316, 261, 11022, 11, 290, 6391, 738, 722, 810, 290, 1849, 2006, 2418, 2517, 1414, 2500, 673, 290, 41339, 484, 44045, 1729, 26123, 41, 2912, 16712, 33728, 5905, 56, 26123, 118904, 9844, 56284, 343, 11, 326, 290, 1925, 437, 88, 316, 3350, 370, 271, 21409, 11045, 264, 326, 69117, 1124, 306, 290, 286, 4905, 610, 2594, 22537, 5611, 1504, 290, 16641, 479, 14526, 3467, 271, 1958, 290, 284, 747, 428, 83839, 842, 896, 4905, 13]
+
+Token-by-Token Breakdown (Idx | TokenID | ByteLen | RawBytes repr):
+    0 |   13684 |  3 B | b'She'
+    1 |  163477 |  8 B | b' puzzled'
+    2 |    1072 |  5 B | b' over'
+    3 |     495 |  5 B | b' this'
+    4 |     395 |  4 B | b' for'
+    5 |    1236 |  5 B | b' some'
+    6 |    1058 |  5 B | b' time'
+    7 |      11 |  1 B | b','
+    8 |     889 |  4 B | b' but'
+    9 |     540 |  3 B | b' at'
+   10 |    2174 |  5 B | b' last'
+   11 |     261 |  2 B | b' a'
+   12 |   13712 |  7 B | b' bright'
+   13 |    4525 |  8 B | b' thought'
+   14 |     370 |  2 B | b'\r\n'
+   15 |     689 |  3 B | b'str'
+   16 |    2851 |  3 B | b'uck'
+   17 |    1335 |  4 B | b' her'
+   18 |      13 |  1 B | b'.'
+   19 |     966 |  4 B | b' \xe2\x80\x9c'
+   20 |   13903 |  3 B | b'Why'
+   21 |      11 |  1 B | b','
+   22 |     480 |  3 B | b' it'
+   23 |     802 |  4 B | b'\xe2\x80\x99s'
+   24 |     261 |  2 B | b' a'
+   25 |   28788 |  8 B | b' Looking'
+   26 |   59851 |  3 B | b'-gl'
+   27 |     456 |  3 B | b'ass'
+   28 |    2392 |  5 B | b' book'
+   29 |      11 |  1 B | b','
+   30 |     328 |  3 B | b' of'
+   31 |    4165 |  7 B | b' course'
+   32 |       0 |  1 B | b'!'
+   33 |    1958 |  4 B | b' And'
+   34 |     538 |  3 B | b' if'
+   35 |     357 |  2 B | b' I'
+   36 |    5060 |  5 B | b' hold'
+   37 |     370 |  2 B | b'\r\n'
+   38 |     278 |  2 B | b'it'
+   39 |     869 |  3 B | b' up'
+   40 |     316 |  3 B | b' to'
+   41 |     261 |  2 B | b' a'
+   42 |   11022 |  6 B | b' glass'
+   43 |      11 |  1 B | b','
+   44 |     290 |  4 B | b' the'
+   45 |    6391 |  6 B | b' words'
+   46 |     738 |  5 B | b' will'
+   47 |     722 |  4 B | b' all'
+   48 |     810 |  3 B | b' go'
+   49 |     290 |  4 B | b' the'
+   50 |    1849 |  6 B | b' right'
+   51 |    2006 |  4 B | b' way'
+   52 |    2418 |  6 B | b' again'
+   53 |    2517 |  4 B | b'.\xe2\x80\x9d'
+   54 |    1414 |  4 B | b'\r\n\r\n'
+   55 |    2500 |  4 B | b'This'
+   56 |     673 |  4 B | b' was'
+   57 |     290 |  4 B | b' the'
+   58 |   41339 |  5 B | b' poem'
+   59 |     484 |  5 B | b' that'
+   60 |   44045 |  6 B | b' Alice'
+   61 |    1729 |  5 B | b' read'
+   62 |   26123 |  5 B | b'.\r\n\r\n'
+   63 |      41 |  1 B | b'J'
+   64 |    2912 |  2 B | b'AB'
+   65 |   16712 |  3 B | b'BER'
+   66 |   33728 |  2 B | b'WO'
+   67 |    5905 |  2 B | b'CK'
+   68 |      56 |  1 B | b'Y'
+   69 |   26123 |  5 B | b'.\r\n\r\n'
+   70 |  118904 |  4 B | b'\xe2\x80\x99T'
+   71 |    9844 |  3 B | b'was'
+   72 |   56284 |  6 B | b' brill'
+   73 |     343 |  2 B | b'ig'
+   74 |      11 |  1 B | b','
+   75 |     326 |  4 B | b' and'
+   76 |     290 |  4 B | b' the'
+   77 |    1925 |  3 B | b' sl'
+   78 |     437 |  3 B | b'ith'
+   79 |      88 |  1 B | b'y'
+   80 |     316 |  3 B | b' to'
+   81 |    3350 |  3 B | b'ves'
+   82 |     370 |  2 B | b'\r\n'
+   83 |     271 |  3 B | b'   '
+   84 |   21409 |  4 B | b' Did'
+   85 |   11045 |  3 B | b' gy'
+   86 |     264 |  2 B | b're'
+   87 |     326 |  4 B | b' and'
+   88 |   69117 |  4 B | b' gim'
+   89 |    1124 |  3 B | b'ble'
+   90 |     306 |  3 B | b' in'
+   91 |     290 |  4 B | b' the'
+   92 |     286 |  2 B | b' w'
+   93 |    4905 |  3 B | b'abe'
+   94 |     610 |  3 B | b';\r\n'
+   95 |    2594 |  3 B | b'All'
+   96 |   22537 |  4 B | b' mim'
+   97 |    5611 |  2 B | b'sy'
+   98 |    1504 |  5 B | b' were'
+   99 |     290 |  4 B | b' the'
+  100 |   16641 |  4 B | b' bor'
+  101 |     479 |  2 B | b'og'
+  102 |   14526 |  4 B | b'oves'
+  103 |    3467 |  3 B | b',\r\n'
+  104 |     271 |  3 B | b'   '
+  105 |    1958 |  4 B | b' And'
+  106 |     290 |  4 B | b' the'
+  107 |     284 |  2 B | b' m'
+  108 |     747 |  3 B | b'ome'
+  109 |     428 |  2 B | b' r'
+  110 |   83839 |  4 B | b'aths'
+  111 |     842 |  4 B | b' out'
+  112 |     896 |  2 B | b'gr'
+  113 |    4905 |  3 B | b'abe'
+  114 |      13 |  1 B | b'.'
+
+Visual Pipe-Separated Subword View (\r and \n shown explicitly):
+  She| puzzled| over| this| for| some| time|,| but| at| last| a| bright| thought|\r\n
+  |str|uck| her|.| “|Why|,| it|’s| a| Looking|-gl|ass| book|,| of| course|!| And| if| I| hold|\r\n
+  |it| up| to| a| glass|,| the| words| will| all| go| the| right| way| again|.”|\r\n
+  \r\n
+  |This| was| the| poem| that| Alice| read|.\r\n
+  \r\n
+  |J|AB|BER|WO|CK|Y|.\r\n
+  \r\n
+  |’T|was| brill|ig|,| and| the| sl|ith|y| to|ves|\r\n
+  |   | Did| gy|re| and| gim|ble| in| the| w|abe|;\r\n
+  |All| mim|sy| were| the| bor|og|oves|,\r\n
+  |   | And| the| m|ome| r|aths| out|gr|abe|.
+
+================================================================================
+CASE 2A-2: STANDALONE 12-LINE EXCERPT (WITH LINE 448 TRAILING EOL INCLUDED)
+================================================================================
+--- [CMD] .\target\release\delta_v17.exe scratch\paper_examples\carroll_12lines_with_eol.txt scratch\paper_examples\carroll_12lines_with_eol.denc --mode prose --no-srp -v (exit=0) ---
+[STDERR]
+
+=== Semantic Restoration Protocol (SRP) ===
+File: scratch\paper_examples\carroll_12lines_with_eol.txt
+Status: PASSTHROUGH (No SRP triggered)
+Raw \n Density: 0.000%
+===========================================
+
+[pipeline] Explicit CLI mode override: Prose
+[pipeline] input:  scratch\paper_examples\carroll_12lines_with_eol.txt (405 bytes, 0.00 GB)
+[pipeline] output: scratch\paper_examples\carroll_12lines_with_eol.denc
+[pipeline] mode:   Prose (reason: cli_override)
+[pipeline] config: chunk=2097152B, lookahead=4096B, workers=8, buffer_slots=64
+
+[pipeline] === ENCODE COMPLETE ===
+[pipeline] time:           0.001s
+[pipeline] input:          405 bytes (0.00 GB)
+[pipeline] output:         430 bytes
+[pipeline] ratio:          1.0617x
+[pipeline] throughput:     0.00 GB/s
+[pipeline] chunks:         1
+[pipeline] seam_fallbacks: 0 / 1 (0.0000%)
+[pipeline] tokens:         9
+[pipeline] bytes/token:    45.0
+[pipeline] tok/KB:         22.76
+--- [CMD] .\target\release\decode_denc_v17.exe --verify scratch\paper_examples\carroll_12lines_with_eol.txt scratch\paper_examples\carroll_12lines_with_eol.denc (exit=0) ---
+Parsed DENC Record Table (Standalone, with line 448 trailing EOL):
+  Rec# | TagHex (Bin)      | Type | Delta | NL | C | Len | SourceSpan      | Payload (Python bytes repr)
+  ------------------------------------------------------------------------------------------------------------
+     0 | 0x00   (00000000) |    0 |     0 |  0 | 0 |  79 | [     0..    79) | b'She puzzled over this for some time, but at last a bright thought\r\nstruck her. '
+     1 | 0x08   (00001000) |    0 |     1 |  0 | 0 |  48 | [    79..   127) | b'\xe2\x80\x9cWhy, it\xe2\x80\x99s a Looking-glass book, of course! '
+     2 | 0x08   (00001000) |    0 |     1 |  0 | 0 |  82 | [   127..   209) | b'And if I hold\r\nit up to a glass, the words will all go the right way again.\xe2\x80\x9d\r\n\r\n'
+     3 | 0x10   (00010000) |    0 |     2 |  0 | 0 |  38 | [   209..   247) | b'This was the poem that Alice read.\r\n\r\n'
+     4 | 0x10   (00010000) |    0 |     2 |  0 | 0 |  16 | [   247..   263) | b'JABBERWOCKY.\r\n\r\n'
+     5 | 0x10   (00010000) |    0 |     2 |  0 | 0 |  39 | [   263..   302) | b'\xe2\x80\x99Twas brillig, and the slithy toves\r\n'
+     6 | 0x10   (00010000) |    0 |     2 |  0 | 0 |  38 | [   302..   340) | b'    Did gyre and gimble in the wabe;\r\n'
+     7 | 0x10   (00010000) |    0 |     2 |  0 | 0 |  31 | [   340..   371) | b'All mimsy were the borogoves,\r\n'
+     8 | 0x10   (00010000) |    0 |     2 |  0 | 0 |  34 | [   371..   405) | b'    And the mome raths outgrabe.\r\n'
+
+--- Stock tiktoken (o200k_base) on Case 2A-2 (with line 448 trailing EOL) ---
+Encoding:            o200k_base (tiktoken v0.12.0, vocab=200,019)
+Call:                enc.encode_ordinary(raw.decode('utf-8'))
+Input bytes:         405 bytes
+Total BPE tokens:    115 tokens (3.52 B/tok)
+decode_bytes == raw: True
+
+Exact Token ID Sequence:
+  [13684, 163477, 1072, 495, 395, 1236, 1058, 11, 889, 540, 2174, 261, 13712, 4525, 370, 689, 2851, 1335, 13, 966, 13903, 11, 480, 802, 261, 28788, 59851, 456, 2392, 11, 328, 4165, 0, 1958, 538, 357, 5060, 370, 278, 869, 316, 261, 11022, 11, 290, 6391, 738, 722, 810, 290, 1849, 2006, 2418, 2517, 1414, 2500, 673, 290, 41339, 484, 44045, 1729, 26123, 41, 2912, 16712, 33728, 5905, 56, 26123, 118904, 9844, 56284, 343, 11, 326, 290, 1925, 437, 88, 316, 3350, 370, 271, 21409, 11045, 264, 326, 69117, 1124, 306, 290, 286, 4905, 610, 2594, 22537, 5611, 1504, 290, 16641, 479, 14526, 3467, 271, 1958, 290, 284, 747, 428, 83839, 842, 896, 4905, 5663]
+
+Token-by-Token Breakdown (Idx | TokenID | ByteLen | RawBytes repr):
+    0 |   13684 |  3 B | b'She'
+    1 |  163477 |  8 B | b' puzzled'
+    2 |    1072 |  5 B | b' over'
+    3 |     495 |  5 B | b' this'
+    4 |     395 |  4 B | b' for'
+    5 |    1236 |  5 B | b' some'
+    6 |    1058 |  5 B | b' time'
+    7 |      11 |  1 B | b','
+    8 |     889 |  4 B | b' but'
+    9 |     540 |  3 B | b' at'
+   10 |    2174 |  5 B | b' last'
+   11 |     261 |  2 B | b' a'
+   12 |   13712 |  7 B | b' bright'
+   13 |    4525 |  8 B | b' thought'
+   14 |     370 |  2 B | b'\r\n'
+   15 |     689 |  3 B | b'str'
+   16 |    2851 |  3 B | b'uck'
+   17 |    1335 |  4 B | b' her'
+   18 |      13 |  1 B | b'.'
+   19 |     966 |  4 B | b' \xe2\x80\x9c'
+   20 |   13903 |  3 B | b'Why'
+   21 |      11 |  1 B | b','
+   22 |     480 |  3 B | b' it'
+   23 |     802 |  4 B | b'\xe2\x80\x99s'
+   24 |     261 |  2 B | b' a'
+   25 |   28788 |  8 B | b' Looking'
+   26 |   59851 |  3 B | b'-gl'
+   27 |     456 |  3 B | b'ass'
+   28 |    2392 |  5 B | b' book'
+   29 |      11 |  1 B | b','
+   30 |     328 |  3 B | b' of'
+   31 |    4165 |  7 B | b' course'
+   32 |       0 |  1 B | b'!'
+   33 |    1958 |  4 B | b' And'
+   34 |     538 |  3 B | b' if'
+   35 |     357 |  2 B | b' I'
+   36 |    5060 |  5 B | b' hold'
+   37 |     370 |  2 B | b'\r\n'
+   38 |     278 |  2 B | b'it'
+   39 |     869 |  3 B | b' up'
+   40 |     316 |  3 B | b' to'
+   41 |     261 |  2 B | b' a'
+   42 |   11022 |  6 B | b' glass'
+   43 |      11 |  1 B | b','
+   44 |     290 |  4 B | b' the'
+   45 |    6391 |  6 B | b' words'
+   46 |     738 |  5 B | b' will'
+   47 |     722 |  4 B | b' all'
+   48 |     810 |  3 B | b' go'
+   49 |     290 |  4 B | b' the'
+   50 |    1849 |  6 B | b' right'
+   51 |    2006 |  4 B | b' way'
+   52 |    2418 |  6 B | b' again'
+   53 |    2517 |  4 B | b'.\xe2\x80\x9d'
+   54 |    1414 |  4 B | b'\r\n\r\n'
+   55 |    2500 |  4 B | b'This'
+   56 |     673 |  4 B | b' was'
+   57 |     290 |  4 B | b' the'
+   58 |   41339 |  5 B | b' poem'
+   59 |     484 |  5 B | b' that'
+   60 |   44045 |  6 B | b' Alice'
+   61 |    1729 |  5 B | b' read'
+   62 |   26123 |  5 B | b'.\r\n\r\n'
+   63 |      41 |  1 B | b'J'
+   64 |    2912 |  2 B | b'AB'
+   65 |   16712 |  3 B | b'BER'
+   66 |   33728 |  2 B | b'WO'
+   67 |    5905 |  2 B | b'CK'
+   68 |      56 |  1 B | b'Y'
+   69 |   26123 |  5 B | b'.\r\n\r\n'
+   70 |  118904 |  4 B | b'\xe2\x80\x99T'
+   71 |    9844 |  3 B | b'was'
+   72 |   56284 |  6 B | b' brill'
+   73 |     343 |  2 B | b'ig'
+   74 |      11 |  1 B | b','
+   75 |     326 |  4 B | b' and'
+   76 |     290 |  4 B | b' the'
+   77 |    1925 |  3 B | b' sl'
+   78 |     437 |  3 B | b'ith'
+   79 |      88 |  1 B | b'y'
+   80 |     316 |  3 B | b' to'
+   81 |    3350 |  3 B | b'ves'
+   82 |     370 |  2 B | b'\r\n'
+   83 |     271 |  3 B | b'   '
+   84 |   21409 |  4 B | b' Did'
+   85 |   11045 |  3 B | b' gy'
+   86 |     264 |  2 B | b're'
+   87 |     326 |  4 B | b' and'
+   88 |   69117 |  4 B | b' gim'
+   89 |    1124 |  3 B | b'ble'
+   90 |     306 |  3 B | b' in'
+   91 |     290 |  4 B | b' the'
+   92 |     286 |  2 B | b' w'
+   93 |    4905 |  3 B | b'abe'
+   94 |     610 |  3 B | b';\r\n'
+   95 |    2594 |  3 B | b'All'
+   96 |   22537 |  4 B | b' mim'
+   97 |    5611 |  2 B | b'sy'
+   98 |    1504 |  5 B | b' were'
+   99 |     290 |  4 B | b' the'
+  100 |   16641 |  4 B | b' bor'
+  101 |     479 |  2 B | b'og'
+  102 |   14526 |  4 B | b'oves'
+  103 |    3467 |  3 B | b',\r\n'
+  104 |     271 |  3 B | b'   '
+  105 |    1958 |  4 B | b' And'
+  106 |     290 |  4 B | b' the'
+  107 |     284 |  2 B | b' m'
+  108 |     747 |  3 B | b'ome'
+  109 |     428 |  2 B | b' r'
+  110 |   83839 |  4 B | b'aths'
+  111 |     842 |  4 B | b' out'
+  112 |     896 |  2 B | b'gr'
+  113 |    4905 |  3 B | b'abe'
+  114 |    5663 |  3 B | b'.\r\n'
+
+Visual Pipe-Separated Subword View (\r and \n shown explicitly):
+  She| puzzled| over| this| for| some| time|,| but| at| last| a| bright| thought|\r\n
+  |str|uck| her|.| “|Why|,| it|’s| a| Looking|-gl|ass| book|,| of| course|!| And| if| I| hold|\r\n
+  |it| up| to| a| glass|,| the| words| will| all| go| the| right| way| again|.”|\r\n
+  \r\n
+  |This| was| the| poem| that| Alice| read|.\r\n
+  \r\n
+  |J|AB|BER|WO|CK|Y|.\r\n
+  \r\n
+  |’T|was| brill|ig|,| and| the| sl|ith|y| to|ves|\r\n
+  |   | Did| gy|re| and| gim|ble| in| the| w|abe|;\r\n
+  |All| mim|sy| were| the| bor|og|oves|,\r\n
+  |   | And| the| m|ome| r|aths| out|gr|abe|.\r\n
+
+================================================================================
+CASE 2B: SAME LINES EXTRACTED FROM FULL pg12.txt EBOOK ENCODE
+================================================================================
+--- [CMD] .\target\release\delta_v17.exe txt-files.tar\txt-files\cache\epub\12\pg12.txt scratch\paper_examples\pg12_full.denc --mode prose --no-srp -v (exit=0) ---
+[STDERR]
+
+=== Semantic Restoration Protocol (SRP) ===
+File: txt-files.tar\txt-files\cache\epub\12\pg12.txt
+Status: PASSTHROUGH (No SRP triggered)
+Raw \n Density: 0.000%
+===========================================
+
+[pipeline] Explicit CLI mode override: Prose
+[pipeline] input:  txt-files.tar\txt-files\cache\epub\12\pg12.txt (196539 bytes, 0.00 GB)
+[pipeline] output: scratch\paper_examples\pg12_full.denc
+[pipeline] mode:   Prose (reason: cli_override)
+[pipeline] config: chunk=2097152B, lookahead=4096B, workers=8, buffer_slots=64
+
+[pipeline] === ENCODE COMPLETE ===
+[pipeline] time:           0.001s
+[pipeline] input:          196539 bytes (0.00 GB)
+[pipeline] output:         201746 bytes
+[pipeline] ratio:          1.0265x
+[pipeline] throughput:     0.17 GB/s
+[pipeline] chunks:         1
+[pipeline] seam_fallbacks: 0 / 1 (0.0000%)
+[pipeline] tokens:         2373
+[pipeline] bytes/token:    82.8
+[pipeline] tok/KB:         12.36
+--- [CMD] .\target\release\decode_denc_v17.exe --verify txt-files.tar\txt-files\cache\epub\12\pg12.txt scratch\paper_examples\pg12_full.denc (exit=0) ---
+[STDOUT]
+
+DENC V17 — Decode Stats
+═══════════════════════════════════════════════════
+File: scratch\paper_examples\pg12_full.denc
+Records: 2373
+Payload bytes: 196539 (0.00 GB)
+Reconstructed bytes: 196539 (0.00 GB)
+Decode time: 0.001s (0.14 GB/s)
+Bytes verdict: PASS — lossless
+Format verdict: PASS — strict format valid
+
+Mode Distribution:
+ Prose        2373 100.0%
+ Code           0   0.0%
+ Entropic           0   0.0%
+
+Token Size Histogram:
+ 0 bytes :            0
+ 1–16 :          191
+ 17–32 :          284
+ 33–64 :          771
+ 65–128 :          677
+ 129–256 :          371
+ 257–512 :           75
+ 513–1024 :            4
+ 1025–2048 :            0
+ 2049–4096 :            0
+ 4097+ :            0
+ Max observed :          691 bytes
+
+Boundary Counters:
+ Newline boundaries :            0
+ Non-newline endings :         2373
+ Forced splits :            0
+ Zero-length tokens :            0
+═══════════════════════════════════════════════════
+VERIFY BYTES:  PASS (196539 bytes matched, sentinel 0xE0 confirmed)
+VERIFY FORMAT: PASS (strict lattice & cap invariants confirmed)
+
+Matching DENC records in full pg12.denc for byte range [19899..20304): TOKEN 309:317
+Parsed DENC Record Table (Full pg12.txt context):
+  Rec# | TagHex (Bin)      | Type | Delta | NL | C | Len | SourceSpan      | Payload (Python bytes repr)
+  ------------------------------------------------------------------------------------------------------------
+   309 | 0x10   (00010000) |    0 |     2 |  0 | 0 |  79 | [ 19899.. 19978) | b'She puzzled over this for some time, but at last a bright thought\r\nstruck her. '
+   310 | 0x08   (00001000) |    0 |     1 |  0 | 0 |  48 | [ 19978.. 20026) | b'\xe2\x80\x9cWhy, it\xe2\x80\x99s a Looking-glass book, of course! '
+   311 | 0x08   (00001000) |    0 |     1 |  0 | 0 |  82 | [ 20026.. 20108) | b'And if I hold\r\nit up to a glass, the words will all go the right way again.\xe2\x80\x9d\r\n\r\n'
+   312 | 0x10   (00010000) |    0 |     2 |  0 | 0 |  38 | [ 20108.. 20146) | b'This was the poem that Alice read.\r\n\r\n'
+   313 | 0x10   (00010000) |    0 |     2 |  0 | 0 |  16 | [ 20146.. 20162) | b'JABBERWOCKY.\r\n\r\n'
+   314 | 0x10   (00010000) |    0 |     2 |  0 | 0 |  39 | [ 20162.. 20201) | b'\xe2\x80\x99Twas brillig, and the slithy toves\r\n'
+   315 | 0x10   (00010000) |    0 |     2 |  0 | 0 |  38 | [ 20201.. 20239) | b'    Did gyre and gimble in the wabe;\r\n'
+   316 | 0x10   (00010000) |    0 |     2 |  0 | 0 |  31 | [ 20239.. 20270) | b'All mimsy were the borogoves,\r\n'
+   317 | 0x10   (00010000) |    0 |     2 |  0 | 0 |  36 | [ 20270.. 20306) | b'    And the mome raths outgrabe.\r\n\r\n'
+
+--- [CMD] .\target\release\decode_denc_v17.exe --show-range 309:317 scratch\paper_examples\pg12_full.denc --pretty (exit=0) ---
+[STDOUT]
+
+TOKEN 309
+TYPE: Prose    | DELTA: 2 | NEWLINE: None | CONT: 0
+SIZE: 79 bytes
+
+ASCII:
+She puzzled over this for some time, but at last a bright thought··struck her. 
+
+HEX:
+53 68 65 20 70 75 7a 7a 6c 65 64 20 6f 76 65 72 
+20 74 68 69 73 20 66 6f 72 20 73 6f 6d 65 20 74 
+69 6d 65 2c 20 62 75 74 20 61 74 20 6c 61 73 74 
+20 61 20 62 72 69 67 68 74 20 74 68 6f 75 67 68 
+74 0d 0a 73 74 72 75 63 6b 20 68 65 72 2e 20 
+
+TOKEN 310
+TYPE: Prose    | DELTA: 1 | NEWLINE: None | CONT: 0
+SIZE: 48 bytes
+
+ASCII:
+···Why, it···s a Looking-glass book, of course! 
+
+HEX:
+e2 80 9c 57 68 79 2c 20 69 74 e2 80 99 73 20 61 
+20 4c 6f 6f 6b 69 6e 67 2d 67 6c 61 73 73 20 62 
+6f 6f 6b 2c 20 6f 66 20 63 6f 75 72 73 65 21 20 
+
+
+TOKEN 311
+TYPE: Prose    | DELTA: 1 | NEWLINE: None | CONT: 0
+SIZE: 82 bytes
+
+ASCII:
+And if I hold··it up to a glass, the words will all go the right way again.·······
+
+HEX:
+41 6e 64 20 69 66 20 49 20 68 6f 6c 64 0d 0a 69 
+74 20 75 70 20 74 6f 20 61 20 67 6c 61 73 73 2c 
+20 74 68 65 20 77 6f 72 64 73 20 77 69 6c 6c 20 
+61 6c 6c 20 67 6f 20 74 68 65 20 72 69 67 68 74 
+20 77 61 79 20 61 67 61 69 6e 2e e2 80 9d 0d 0a 
+0d 0a 
+
+TOKEN 312
+TYPE: Prose    | DELTA: 2 | NEWLINE: None | CONT: 0
+SIZE: 38 bytes
+
+ASCII:
+This was the poem that Alice read.····
+
+HEX:
+54 68 69 73 20 77 61 73 20 74 68 65 20 70 6f 65 
+6d 20 74 68 61 74 20 41 6c 69 63 65 20 72 65 61 
+64 2e 0d 0a 0d 0a 
+
+TOKEN 313
+TYPE: Prose    | DELTA: 2 | NEWLINE: None | CONT: 0
+SIZE: 16 bytes
+
+ASCII:
+JABBERWOCKY.····
+
+HEX:
+4a 41 42 42 45 52 57 4f 43 4b 59 2e 0d 0a 0d 0a 
+
+
+TOKEN 314
+TYPE: Prose    | DELTA: 2 | NEWLINE: None | CONT: 0
+SIZE: 39 bytes
+
+ASCII:
+···Twas brillig, and the slithy toves··
+
+HEX:
+e2 80 99 54 77 61 73 20 62 72 69 6c 6c 69 67 2c 
+20 61 6e 64 20 74 68 65 20 73 6c 69 74 68 79 20 
+74 6f 76 65 73 0d 0a 
+
+TOKEN 315
+TYPE: Prose    | DELTA: 2 | NEWLINE: None | CONT: 0
+SIZE: 38 bytes
+
+ASCII:
+    Did gyre and gimble in the wabe;··
+
+HEX:
+20 20 20 20 44 69 64 20 67 79 72 65 20 61 6e 64 
+20 67 69 6d 62 6c 65 20 69 6e 20 74 68 65 20 77 
+61 62 65 3b 0d 0a 
+
+TOKEN 316
+TYPE: Prose    | DELTA: 2 | NEWLINE: None | CONT: 0
+SIZE: 31 bytes
+
+ASCII:
+All mimsy were the borogoves,··
+
+HEX:
+41 6c 6c 20 6d 69 6d 73 79 20 77 65 72 65 20 74 
+68 65 20 62 6f 72 6f 67 6f 76 65 73 2c 0d 0a 
+
+TOKEN 317
+TYPE: Prose    | DELTA: 2 | NEWLINE: None | CONT: 0
+SIZE: 36 bytes
+
+ASCII:
+    And the mome raths outgrabe.····
+
+HEX:
+20 20 20 20 41 6e 64 20 74 68 65 20 6d 6f 6d 65 
+20 72 61 74 68 73 20 6f 75 74 67 72 61 62 65 2e 
+0d 0a 0d 0a
+
+================================================================================
+CASE 2C: SAME LINES INSIDE gutenberg_raw_hardwrapped.txt CORPUS STREAM
+================================================================================
+Found exact byte match inside gutenberg_raw_hardwrapped.txt at byte offset [4915536 .. 4915941)
+--- [CMD] .\target\release\delta_v17.exe scratch\paper_examples\gutenberg_raw_first12mb.txt scratch\paper_examples\gutenberg_raw_first12mb.denc --mode prose --no-srp -v (exit=0) ---
+[STDERR]
+
+=== Semantic Restoration Protocol (SRP) ===
+File: scratch\paper_examples\gutenberg_raw_first12mb.txt
+Status: PASSTHROUGH (No SRP triggered)
+Raw \n Density: 0.000%
+===========================================
+
+[pipeline] Explicit CLI mode override: Prose
+[pipeline] input:  scratch\paper_examples\gutenberg_raw_first12mb.txt (12582912 bytes, 0.01 GB)
+[pipeline] output: scratch\paper_examples\gutenberg_raw_first12mb.denc
+[pipeline] mode:   Prose (reason: cli_override)
+[pipeline] config: chunk=2097152B, lookahead=4096B, workers=8, buffer_slots=64
+
+[pipeline] === ENCODE COMPLETE ===
+[pipeline] time:           0.007s
+[pipeline] input:          12582912 bytes (0.01 GB)
+[pipeline] output:         12798911 bytes
+[pipeline] ratio:          1.0172x
+[pipeline] throughput:     1.74 GB/s
+[pipeline] chunks:         6
+[pipeline] seam_fallbacks: 0 / 6 (0.0000%)
+[pipeline] tokens:         88586
+[pipeline] bytes/token:    142.0
+[pipeline] tok/KB:         7.21
+Matching DENC records in gutenberg_raw_hardwrapped stream: TOKEN 31104:31112
+  Rec# | TagHex (Bin)      | Type | Delta | NL | C | Len | SourceSpan      | Payload (Python bytes repr)
+  ------------------------------------------------------------------------------------------------------------
+  31104 | 0x10   (00010000) |    0 |     2 |  0 | 0 |  79 | [4915536..4915615) | b'She puzzled over this for some time, but at last a bright thought\r\nstruck her. '
+  31105 | 0x08   (00001000) |    0 |     1 |  0 | 0 |  48 | [4915615..4915663) | b'\xe2\x80\x9cWhy, it\xe2\x80\x99s a Looking-glass book, of course! '
+  31106 | 0x08   (00001000) |    0 |     1 |  0 | 0 |  82 | [4915663..4915745) | b'And if I hold\r\nit up to a glass, the words will all go the right way again.\xe2\x80\x9d\r\n\r\n'
+  31107 | 0x10   (00010000) |    0 |     2 |  0 | 0 |  38 | [4915745..4915783) | b'This was the poem that Alice read.\r\n\r\n'
+  31108 | 0x10   (00010000) |    0 |     2 |  0 | 0 |  16 | [4915783..4915799) | b'JABBERWOCKY.\r\n\r\n'
+  31109 | 0x10   (00010000) |    0 |     2 |  0 | 0 |  39 | [4915799..4915838) | b'\xe2\x80\x99Twas brillig, and the slithy toves\r\n'
+  31110 | 0x10   (00010000) |    0 |     2 |  0 | 0 |  38 | [4915838..4915876) | b'    Did gyre and gimble in the wabe;\r\n'
+  31111 | 0x10   (00010000) |    0 |     2 |  0 | 0 |  31 | [4915876..4915907) | b'All mimsy were the borogoves,\r\n'
+  31112 | 0x10   (00010000) |    0 |     2 |  0 | 0 |  36 | [4915907..4915943) | b'    And the mome raths outgrabe.\r\n\r\n'
+
+================================================================================
+CONTEXT COMPARISON AUDIT: STANDALONE (2A-2) vs. FULL BOOK (2B) vs. CORPUS (2C)
+================================================================================
+Record count: standalone=9 | pg12_full=9 | gutenberg_corpus=9
+  Unit 0: payload_equal=True (standalone=79B, book=79B, corpus=79B) | tags: standalone=0x00(d=0,C=0) book=0x10(d=2,C=0) corpus=0x10(d=2,C=0)
+  Unit 1: payload_equal=True (standalone=48B, book=48B, corpus=48B) | tags: standalone=0x08(d=1,C=0) book=0x08(d=1,C=0) corpus=0x08(d=1,C=0)
+  Unit 2: payload_equal=True (standalone=82B, book=82B, corpus=82B) | tags: standalone=0x08(d=1,C=0) book=0x08(d=1,C=0) corpus=0x08(d=1,C=0)
+  Unit 3: payload_equal=True (standalone=38B, book=38B, corpus=38B) | tags: standalone=0x10(d=2,C=0) book=0x10(d=2,C=0) corpus=0x10(d=2,C=0)
+  Unit 4: payload_equal=True (standalone=16B, book=16B, corpus=16B) | tags: standalone=0x10(d=2,C=0) book=0x10(d=2,C=0) corpus=0x10(d=2,C=0)
+  Unit 5: payload_equal=True (standalone=39B, book=39B, corpus=39B) | tags: standalone=0x10(d=2,C=0) book=0x10(d=2,C=0) corpus=0x10(d=2,C=0)
+  Unit 6: payload_equal=True (standalone=38B, book=38B, corpus=38B) | tags: standalone=0x10(d=2,C=0) book=0x10(d=2,C=0) corpus=0x10(d=2,C=0)
+  Unit 7: payload_equal=True (standalone=31B, book=31B, corpus=31B) | tags: standalone=0x10(d=2,C=0) book=0x10(d=2,C=0) corpus=0x10(d=2,C=0)
+  Unit 8: payload_equal=False (standalone=34B, book=36B, corpus=36B) | tags: standalone=0x10(d=2,C=0) book=0x10(d=2,C=0) corpus=0x10(d=2,C=0)

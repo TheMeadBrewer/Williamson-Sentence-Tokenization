@@ -1,0 +1,1650 @@
+================================================================================
+DELTA V17 FULL SUITE RUN - Started: 2026-12-16 12:30:53
+Workspace: .
+Scratch:   scratch
+================================================================================
+
+[BUILD] Running: cargo build --release --workspace --bins
+cargo.exe :     Finished `release` profile [optimized] target(s) in 0.03s
+At .\run_v17_suite.ps1:39 char:1
++ & cargo build --release --workspace --bins 2>&1 | Tee-Object -FilePat ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (    Finished `r...get(s) in 0.03s:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+--------------------------------------------------------------------------------
+[1/14] CORPUS: smollm_cosmopedia-v2.txt (133.854 GB) [SRP=no-srp]
+Input:  TrainingCorpus\smollm_cosmopedia-v2.txt
+Output: scratch\smollm_cosmopedia_v17_native.denc
+--------------------------------------------------------------------------------
+[ENCODE] Running: delta_v17 TrainingCorpus\smollm_cosmopedia-v2.txt scratch\smollm_cosmopedia_v17_native.denc --no-srp -v
+delta_v17.exe : 
+At .\run_v17_suite.ps1:122 char:9
++         & $EncoderExe @EncArgs 2>&1 | Tee-Object -FilePath $LogFile - ...
++         ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+=== Semantic Restoration Protocol (SRP) ===
+File: TrainingCorpus\smollm_cosmopedia-v2.txt
+Status: PASSTHROUGH (No SRP triggered)
+Raw \n Density: 0.000%
+===========================================
+
+[17:30:53] Ambiguous or forced scan ��� sampling 5 stratified 2 MB windows across 143.72 GB
+[17:30:53]   [win 1/5] offset=24544006239 ( 17.1%) len=2000188 | ctrl= 0.0% jsonl=  0.0% ll= 130.3 eos_ws= 8.38/KB 
+eol=12.2% ops= 1.1/KB call= 0.2/KB dot= 0.2/KB weld= 0.4/KB u_sc= 0.3/KB -> vote=Prose
+[17:30:53]   [win 2/5] offset=35402646190 ( 24.6%) len=2000024 | ctrl= 0.0% jsonl=  0.0% ll= 137.3 eos_ws= 8.52/KB 
+eol=11.3% ops= 1.3/KB call= 0.3/KB dot= 0.2/KB weld= 0.4/KB u_sc= 0.3/KB -> vote=Prose
+[17:30:53]   [win 3/5] offset=60688940959 ( 42.2%) len=2000287 | ctrl= 0.0% jsonl=  0.0% ll= 130.0 eos_ws= 8.63/KB 
+eol=10.6% ops= 1.2/KB call= 0.2/KB dot= 0.1/KB weld= 0.3/KB u_sc= 0.3/KB -> vote=Prose
+[17:30:53]   [win 4/5] offset=91053686525 ( 63.4%) len=2000028 | ctrl= 0.0% jsonl=  0.0% ll= 132.0 eos_ws= 8.40/KB 
+eol=11.8% ops= 1.1/KB call= 0.3/KB dot= 0.2/KB weld= 0.4/KB u_sc= 0.3/KB -> vote=Prose
+[17:30:53]   [win 5/5] offset=119593094929 ( 83.2%) len=2000163 | ctrl= 0.0% jsonl=  0.0% ll= 135.7 eos_ws= 8.38/KB 
+eol= 9.7% ops= 0.9/KB call= 0.2/KB dot= 0.1/KB weld= 0.3/KB u_sc= 0.1/KB -> vote=Prose
+[17:30:53] 5-window majority decision: Prose (Prose=5/5, Code=0/5, Entropic=0/5)
+[pipeline] input:  TrainingCorpus\smollm_cosmopedia-v2.txt (143724215785 
+bytes, 143.72 GB)
+[pipeline] output: scratch\smollm_cosmopedia_v17_native.denc
+[pipeline] mode:   Prose (reason: sample_scan)
+[pipeline] config: chunk=2097152B, lookahead=4096B, workers=8, buffer_slots=64
+
+[pipeline] === ENCODE COMPLETE ===
+[pipeline] time:           80.363s
+[pipeline] input:          143724215785 bytes (143.72 GB)
+[pipeline] output:         147093268414 bytes
+[pipeline] ratio:          1.0234x
+[pipeline] throughput:     1.79 GB/s
+[pipeline] chunks:         68531
+[pipeline] seam_fallbacks: 2 / 68531 (0.0029%)
+[pipeline] tokens:         1460166769
+[pipeline] bytes/token:    98.4
+[pipeline] tok/KB:         10.40
+[VERIFY] Running: decode_denc_v17 --verify TrainingCorpus\smollm_cosmopedia-v2.txt scratch\smollm_cosmopedia_v17_native.denc
+decode_denc_v17.exe : 
+At .\run_v17_suite.ps1:141 char:5
++     & $VerifierExe --verify $VerifyTarget $OutPath 2>&1 | Tee-Object  ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+[    0.7s]    10000000 records |   0.98 GB decoded |  1.38 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[    1.4s]    20000000 records |   1.97 GB decoded |  1.41 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[    2.1s]    30000000 records |   2.95 GB decoded |  1.41 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[    2.8s]    40000000 records |   3.94 GB decoded |  1.42 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[    3.5s]    50000000 records |   4.92 GB decoded |  1.42 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[    4.1s]    60000000 records |   5.91 GB decoded |  1.43 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[    4.8s]    70000000 records |   6.89 GB decoded |  1.42 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[    5.5s]    80000000 records |   7.87 GB decoded |  1.42 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[    6.2s]    90000000 records |   8.86 GB decoded |  1.42 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[    6.9s]   100000000 records |   9.85 GB decoded |  1.43 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[    7.6s]   110000000 records |  10.83 GB decoded |  1.43 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[    8.3s]   120000000 records |  11.81 GB decoded |  1.43 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[    9.0s]   130000000 records |  12.80 GB decoded |  1.43 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[    9.7s]   140000000 records |  13.78 GB decoded |  1.43 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[   10.3s]   150000000 records |  14.77 GB decoded |  1.43 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[   11.0s]   160000000 records |  15.75 GB decoded |  1.43 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[   11.7s]   170000000 records |  16.74 GB decoded |  1.43 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[   12.4s]   180000000 records |  17.72 GB decoded |  1.43 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[   13.1s]   190000000 records |  18.70 GB decoded |  1.42 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[   13.9s]   200000000 records |  19.69 GB decoded |  1.42 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[   14.6s]   210000000 records |  20.67 GB decoded |  1.42 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[   15.2s]   220000000 records |  21.66 GB decoded |  1.42 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[   15.9s]   230000000 records |  22.64 GB decoded |  1.42 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[   16.6s]   240000000 records |  23.62 GB decoded |  1.42 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[   17.3s]   250000000 records |  24.61 GB decoded |  1.43 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[   17.9s]   260000000 records |  25.59 GB decoded |  1.43 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[   18.6s]   270000000 records |  26.58 GB decoded |  1.43 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[   19.3s]   280000000 records |  27.56 GB decoded |  1.43 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[   20.0s]   290000000 records |  28.55 GB decoded |  1.43 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[   20.7s]   300000000 records |  29.53 GB decoded |  1.43 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[   21.3s]   310000000 records |  30.51 GB decoded |  1.43 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[   22.0s]   320000000 records |  31.50 GB decoded |  1.43 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[   22.7s]   330000000 records |  32.48 GB decoded |  1.43 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[   23.4s]   340000000 records |  33.47 GB decoded |  1.43 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[   24.0s]   350000000 records |  34.45 GB decoded |  1.43 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[   24.7s]   360000000 records |  35.44 GB decoded |  1.43 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[   25.4s]   370000000 records |  36.42 GB decoded |  1.43 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[   26.1s]   380000000 records |  37.40 GB decoded |  1.43 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[   26.7s]   390000000 records |  38.39 GB decoded |  1.44 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[   27.4s]   400000000 records |  39.37 GB decoded |  1.44 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[   28.1s]   410000000 records |  40.36 GB decoded |  1.44 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[   28.8s]   420000000 records |  41.34 GB decoded |  1.44 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[   29.5s]   430000000 records |  42.33 GB decoded |  1.44 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[   30.1s]   440000000 records |  43.31 GB decoded |  1.44 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[   30.8s]   450000000 records |  44.29 GB decoded |  1.44 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[   31.5s]   460000000 records |  45.28 GB decoded |  1.44 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[   32.1s]   470000000 records |  46.26 GB decoded |  1.44 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[   32.8s]   480000000 records |  47.25 GB decoded |  1.44 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[   33.5s]   490000000 records |  48.23 GB decoded |  1.44 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[   34.2s]   500000000 records |  49.22 GB decoded |  1.44 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[   34.9s]   510000000 records |  50.20 GB decoded |  1.44 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[   35.5s]   520000000 records |  51.18 GB decoded |  1.44 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[   36.2s]   530000000 records |  52.17 GB decoded |  1.44 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[   36.9s]   540000000 records |  53.15 GB decoded |  1.44 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[   37.6s]   550000000 records |  54.14 GB decoded |  1.44 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[   38.3s]   560000000 records |  55.12 GB decoded |  1.44 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[   38.9s]   570000000 records |  56.11 GB decoded |  1.44 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[   39.6s]   580000000 records |  57.09 GB decoded |  1.44 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[   40.3s]   590000000 records |  58.08 GB decoded |  1.44 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[   41.0s]   600000000 records |  59.06 GB decoded |  1.44 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[   41.7s]   610000000 records |  60.04 GB decoded |  1.44 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[   42.3s]   620000000 records |  61.03 GB decoded |  1.44 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[   43.0s]   630000000 records |  62.01 GB decoded |  1.44 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[   43.7s]   640000000 records |  63.00 GB decoded |  1.44 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[   44.4s]   650000000 records |  63.98 GB decoded |  1.44 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[   45.0s]   660000000 records |  64.97 GB decoded |  1.44 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[   45.7s]   670000000 records |  65.95 GB decoded |  1.44 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[   46.4s]   680000000 records |  66.93 GB decoded |  1.44 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[   47.1s]   690000000 records |  67.92 GB decoded |  1.44 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[   47.8s]   700000000 records |  68.90 GB decoded |  1.44 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[   48.4s]   710000000 records |  69.88 GB decoded |  1.44 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[   49.1s]   720000000 records |  70.87 GB decoded |  1.44 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[   49.8s]   730000000 records |  71.85 GB decoded |  1.44 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[   50.5s]   740000000 records |  72.84 GB decoded |  1.44 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[   51.2s]   750000000 records |  73.82 GB decoded |  1.44 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[   51.8s]   760000000 records |  74.80 GB decoded |  1.44 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[   52.5s]   770000000 records |  75.79 GB decoded |  1.44 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[   53.2s]   780000000 records |  76.77 GB decoded |  1.44 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[   53.9s]   790000000 records |  77.76 GB decoded |  1.44 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[   54.6s]   800000000 records |  78.74 GB decoded |  1.44 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[   55.3s]   810000000 records |  79.73 GB decoded |  1.44 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[   55.9s]   820000000 records |  80.71 GB decoded |  1.44 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[   56.6s]   830000000 records |  81.69 GB decoded |  1.44 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[   57.3s]   840000000 records |  82.68 GB decoded |  1.44 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[   58.0s]   850000000 records |  83.66 GB decoded |  1.44 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[   58.6s]   860000000 records |  84.64 GB decoded |  1.44 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[   59.3s]   870000000 records |  85.63 GB decoded |  1.44 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[   60.0s]   880000000 records |  86.61 GB decoded |  1.44 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[   60.7s]   890000000 records |  87.60 GB decoded |  1.44 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[   61.4s]   900000000 records |  88.58 GB decoded |  1.44 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[   62.1s]   910000000 records |  89.57 GB decoded |  1.44 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[   62.7s]   920000000 records |  90.55 GB decoded |  1.44 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[   63.4s]   930000000 records |  91.54 GB decoded |  1.44 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[   64.1s]   940000000 records |  92.52 GB decoded |  1.44 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[   64.8s]   950000000 records |  93.50 GB decoded |  1.44 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[   65.5s]   960000000 records |  94.49 GB decoded |  1.44 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[   66.1s]   970000000 records |  95.47 GB decoded |  1.44 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[   66.8s]   980000000 records |  96.46 GB decoded |  1.44 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[   67.5s]   990000000 records |  97.44 GB decoded |  1.44 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[   68.2s]  1000000000 records |  98.43 GB decoded |  1.44 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[   68.9s]  1010000000 records |  99.41 GB decoded |  1.44 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[   69.5s]  1020000000 records | 100.39 GB decoded |  1.44 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[   70.2s]  1030000000 records | 101.38 GB decoded |  1.44 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[   70.9s]  1040000000 records | 102.36 GB decoded |  1.44 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[   71.6s]  1050000000 records | 103.35 GB decoded |  1.44 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[   72.2s]  1060000000 records | 104.33 GB decoded |  1.44 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[   72.9s]  1070000000 records | 105.32 GB decoded |  1.44 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[   73.6s]  1080000000 records | 106.30 GB decoded |  1.44 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[   74.3s]  1090000000 records | 107.29 GB decoded |  1.44 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[   74.9s]  1100000000 records | 108.27 GB decoded |  1.44 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[   75.6s]  1110000000 records | 109.25 GB decoded |  1.44 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[   76.3s]  1120000000 records | 110.24 GB decoded |  1.44 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[   77.0s]  1130000000 records | 111.22 GB decoded |  1.45 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[   77.6s]  1140000000 records | 112.21 GB decoded |  1.45 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[   78.3s]  1150000000 records | 113.19 GB decoded |  1.45 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[   79.0s]  1160000000 records | 114.18 GB decoded |  1.45 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[   79.7s]  1170000000 records | 115.16 GB decoded |  1.45 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[   80.4s]  1180000000 records | 116.15 GB decoded |  1.45 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[   81.0s]  1190000000 records | 117.13 GB decoded |  1.45 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[   81.7s]  1200000000 records | 118.11 GB decoded |  1.45 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[   82.4s]  1210000000 records | 119.10 GB decoded |  1.45 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[   83.1s]  1220000000 records | 120.08 GB decoded |  1.45 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[   83.8s]  1230000000 records | 121.07 GB decoded |  1.45 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[   84.4s]  1240000000 records | 122.05 GB decoded |  1.45 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[   85.1s]  1250000000 records | 123.04 GB decoded |  1.45 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[   85.8s]  1260000000 records | 124.02 GB decoded |  1.45 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[   86.5s]  1270000000 records | 125.01 GB decoded |  1.45 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[   87.2s]  1280000000 records | 125.99 GB decoded |  1.45 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[   87.8s]  1290000000 records | 126.97 GB decoded |  1.45 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[   88.5s]  1300000000 records | 127.96 GB decoded |  1.45 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[   89.2s]  1310000000 records | 128.94 GB decoded |  1.45 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[   89.9s]  1320000000 records | 129.93 GB decoded |  1.45 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[   90.6s]  1330000000 records | 130.91 GB decoded |  1.45 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[   91.2s]  1340000000 records | 131.90 GB decoded |  1.45 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[   91.9s]  1350000000 records | 132.88 GB decoded |  1.45 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[   92.6s]  1360000000 records | 133.87 GB decoded |  1.45 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[   93.3s]  1370000000 records | 134.85 GB decoded |  1.45 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[   93.9s]  1380000000 records | 135.84 GB decoded |  1.45 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[   94.6s]  1390000000 records | 136.82 GB decoded |  1.45 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[   95.3s]  1400000000 records | 137.80 GB decoded |  1.45 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[   96.0s]  1410000000 records | 138.79 GB decoded |  1.45 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[   96.7s]  1420000000 records | 139.77 GB decoded |  1.45 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[   97.3s]  1430000000 records | 140.76 GB decoded |  1.45 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[   98.0s]  1440000000 records | 141.74 GB decoded |  1.45 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[   98.7s]  1450000000 records | 142.72 GB decoded |  1.45 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[   99.4s]  1460000000 records | 143.71 GB decoded |  1.45 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[   99.4s]  1460166769 records | 143.72 GB decoded |  1.45 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+
+DENC V17 ��� Decode Stats
+���������������������������������������������������������������������������������������������������������������������������������������������������������
+File: scratch\smollm_cosmopedia_v17_native.denc
+Records: 1460166769
+Payload bytes: 143724215785 (143.72 GB)
+Reconstructed bytes: 143724215785 (143.72 GB)
+Decode time: 99.390s (1.45 GB/s)
+Bytes verdict: PASS ��� lossless
+Format verdict: PASS ��� strict format valid
+
+Mode Distribution:
+ Prose  1460166769 100.0%
+ Code           0   0.0%
+ Entropic           0   0.0%
+
+Token Size Histogram:
+ 0 bytes :            0
+ 1���16 :    139576461
+ 17���32 :     92575451
+ 33���64 :    232349685
+ 65���128 :    555022565
+ 129���256 :    426147931
+ 257���512 :     14435537
+ 513���1024 :        47073
+ 1025���2048 :        12047
+ 2049���4096 :           19
+ 4097+ :            0
+ Max observed :         2050 bytes
+
+Boundary Counters:
+ Newline boundaries :            0
+ Non-newline endings :   1460161243
+ Forced splits :         5526
+ Zero-length tokens :            0
+���������������������������������������������������������������������������������������������������������������������������������������������������������
+VERIFY BYTES:  PASS (143724215785 bytes matched, sentinel 0xE0 confirmed)
+VERIFY FORMAT: PASS (strict lattice & cap invariants confirmed)
+[PASS] smollm_cosmopedia-v2.txt - VERIFY BYTES: PASS & VERIFY FORMAT: PASS (exit 0)
+
+--------------------------------------------------------------------------------
+[2/14] CORPUS: flores200_all_utf8.txt (0.074 GB) [SRP=no-srp]
+Input:  TrainingCorpus\flores200_all_utf8.txt
+Output: scratch\flores200_all_utf8.denc
+--------------------------------------------------------------------------------
+[ENCODE] Running: delta_v17 TrainingCorpus\flores200_all_utf8.txt scratch\flores200_all_utf8.denc --no-srp -v
+delta_v17.exe : 
+At .\run_v17_suite.ps1:122 char:9
++         & $EncoderExe @EncArgs 2>&1 | Tee-Object -FilePath $LogFile - ...
++         ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+=== Semantic Restoration Protocol (SRP) ===
+File: TrainingCorpus\flores200_all_utf8.txt
+Status: PASSTHROUGH (No SRP triggered)
+Raw \n Density: 0.000%
+===========================================
+
+[17:33:58] Ambiguous or forced scan ��� sampling 5 stratified 2 MB windows across 0.08 GB
+[17:33:58]   [win 1/5] offset=10797144 ( 13.6%) len=2000041 | ctrl= 0.0% jsonl=  0.0% ll= 173.7 eos_ws= 6.23/KB eol= 
+0.6% ops= 0.1/KB call= 0.0/KB dot= 0.0/KB weld= 0.0/KB u_sc= 0.0/KB -> vote=Prose
+[17:33:58]   [win 2/5] offset=24575781 ( 30.9%) len=2000110 | ctrl= 0.0% jsonl=  0.0% ll= 205.0 eos_ws= 3.66/KB eol= 
+0.5% ops= 0.1/KB call= 0.0/KB dot= 0.0/KB weld= 0.0/KB u_sc= 0.0/KB -> vote=Entropic
+[17:33:58]   [win 3/5] offset=38182243 ( 48.0%) len=2000039 | ctrl= 0.0% jsonl=  0.0% ll= 159.8 eos_ws= 5.35/KB eol= 
+0.1% ops= 0.1/KB call= 0.0/KB dot= 0.0/KB weld= 0.0/KB u_sc= 0.0/KB -> vote=Entropic
+[17:33:58]   [win 4/5] offset=47881364 ( 60.2%) len=2000121 | ctrl= 0.0% jsonl=  0.0% ll= 183.6 eos_ws= 5.73/KB eol= 
+0.2% ops= 0.0/KB call= 0.0/KB dot= 0.0/KB weld= 0.0/KB u_sc= 0.0/KB -> vote=Prose
+[17:33:58]   [win 5/5] offset=66751339 ( 84.0%) len=2000143 | ctrl= 0.0% jsonl=  0.0% ll= 183.0 eos_ws= 5.95/KB eol= 
+0.2% ops= 0.1/KB call= 0.0/KB dot= 0.0/KB weld= 0.0/KB u_sc= 0.0/KB -> vote=Prose
+[17:33:58] 5-window majority decision: Prose (Prose=3/5, Code=0/5, Entropic=2/5)
+[pipeline] input:  TrainingCorpus\flores200_all_utf8.txt (79501643 bytes, 
+0.08 GB)
+[pipeline] output: scratch\flores200_all_utf8.denc
+[pipeline] mode:   Prose (reason: sample_scan)
+[pipeline] config: chunk=2097152B, lookahead=4096B, workers=8, buffer_slots=64
+
+[pipeline] === ENCODE COMPLETE ===
+[pipeline] time:           0.096s
+[pipeline] input:          79501643 bytes (0.08 GB)
+[pipeline] output:         80668280 bytes
+[pipeline] ratio:          1.0147x
+[pipeline] throughput:     0.83 GB/s
+[pipeline] chunks:         38
+[pipeline] seam_fallbacks: 18 / 38 (47.3684%)
+[pipeline] tokens:         446105
+[pipeline] bytes/token:    178.2
+[pipeline] tok/KB:         5.75
+[VERIFY] Running: decode_denc_v17 --verify TrainingCorpus\flores200_all_utf8.txt scratch\flores200_all_utf8.denc
+decode_denc_v17.exe : 
+At .\run_v17_suite.ps1:141 char:5
++     & $VerifierExe --verify $VerifyTarget $OutPath 2>&1 | Tee-Object  ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+[    0.1s]      446105 records |   0.08 GB decoded |  1.57 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+
+DENC V17 ��� Decode Stats
+���������������������������������������������������������������������������������������������������������������������������������������������������������
+File: scratch\flores200_all_utf8.denc
+Records: 446105
+Payload bytes: 79501643 (0.08 GB)
+Reconstructed bytes: 79501643 (0.08 GB)
+Decode time: 0.051s (1.57 GB/s)
+Bytes verdict: PASS ��� lossless
+Format verdict: PASS ��� strict format valid
+
+Mode Distribution:
+ Prose      446105 100.0%
+ Code           0   0.0%
+ Entropic           0   0.0%
+
+Token Size Histogram:
+ 0 bytes :            0
+ 1���16 :          915
+ 17���32 :         3437
+ 33���64 :        26972
+ 65���128 :       142924
+ 129���256 :       192331
+ 257���512 :        71190
+ 513���1024 :         8274
+ 1025���2048 :           62
+ 2049���4096 :            0
+ 4097+ :            0
+ Max observed :         1714 bytes
+
+Boundary Counters:
+ Newline boundaries :            0
+ Non-newline endings :       446105
+ Forced splits :            0
+ Zero-length tokens :            0
+���������������������������������������������������������������������������������������������������������������������������������������������������������
+VERIFY BYTES:  PASS (79501643 bytes matched, sentinel 0xE0 confirmed)
+VERIFY FORMAT: PASS (strict lattice & cap invariants confirmed)
+[PASS] flores200_all_utf8.txt - VERIFY BYTES: PASS & VERIFY FORMAT: PASS (exit 0)
+[CLEAN] Removed scratch file: scratch\flores200_all_utf8.denc
+
+--------------------------------------------------------------------------------
+[3/14] CORPUS: enwik8 (0.093 GB) [SRP=no-srp]
+Input:  TrainingCorpus\enwik8\enwik8
+Output: scratch\enwik8.denc
+--------------------------------------------------------------------------------
+[ENCODE] Running: delta_v17 TrainingCorpus\enwik8\enwik8 scratch\enwik8.denc --no-srp -v
+delta_v17.exe : 
+At .\run_v17_suite.ps1:122 char:9
++         & $EncoderExe @EncArgs 2>&1 | Tee-Object -FilePath $LogFile - ...
++         ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+=== Semantic Restoration Protocol (SRP) ===
+File: TrainingCorpus\enwik8\enwik8
+Status: PASSTHROUGH (No SRP triggered)
+Raw \n Density: 0.000%
+===========================================
+
+[17:33:58] Ambiguous or forced scan ��� sampling 5 stratified 2 MB windows across 0.10 GB
+[17:33:58]   [win 1/5] offset=3858441 (  3.9%) len=2000144 | ctrl= 0.0% jsonl= 20.3% ll=  81.8 eos_ws= 5.35/KB 
+eol=43.5% ops=69.4/KB call= 0.1/KB dot= 1.5/KB weld= 1.6/KB u_sc= 0.4/KB -> vote=Entropic
+[17:33:58]   [win 2/5] offset=33201429 ( 33.2%) len=2000298 | ctrl= 0.0% jsonl= 15.7% ll=  92.3 eos_ws= 5.44/KB 
+eol=43.4% ops=60.7/KB call= 0.1/KB dot= 1.7/KB weld= 1.8/KB u_sc= 0.6/KB -> vote=Entropic
+[17:33:58]   [win 3/5] offset=42175012 ( 42.2%) len=2000010 | ctrl= 0.0% jsonl= 13.9% ll=  89.3 eos_ws= 5.59/KB 
+eol=37.6% ops=58.1/KB call= 0.1/KB dot= 1.8/KB weld= 1.9/KB u_sc= 0.4/KB -> vote=Prose
+[17:33:58]   [win 4/5] offset=60290846 ( 60.3%) len=2000022 | ctrl= 0.0% jsonl= 13.8% ll=  85.6 eos_ws= 5.21/KB 
+eol=38.9% ops=60.1/KB call= 0.2/KB dot= 1.6/KB weld= 1.8/KB u_sc= 0.4/KB -> vote=Entropic
+[17:33:58]   [win 5/5] offset=86189132 ( 86.2%) len=2000012 | ctrl= 0.0% jsonl= 15.4% ll= 105.3 eos_ws= 5.76/KB 
+eol=36.7% ops=52.8/KB call= 0.1/KB dot= 1.5/KB weld= 1.6/KB u_sc= 0.3/KB -> vote=Prose
+[17:33:58] 5-window majority decision: Entropic (Prose=2/5, Code=0/5, Entropic=3/5)
+[pipeline] input:  TrainingCorpus\enwik8\enwik8 (100000000 bytes, 0.10 GB)
+[pipeline] output: scratch\enwik8.denc
+[pipeline] mode:   Entropic (reason: sample_scan)
+[pipeline] config: chunk=2097152B, lookahead=4096B, workers=8, buffer_slots=64
+
+[pipeline] === ENCODE COMPLETE ===
+[pipeline] time:           0.082s
+[pipeline] input:          100000000 bytes (0.10 GB)
+[pipeline] output:         101300654 bytes
+[pipeline] ratio:          1.0130x
+[pipeline] throughput:     1.22 GB/s
+[pipeline] chunks:         48
+[pipeline] seam_fallbacks: 0 / 48 (0.0000%)
+[pipeline] tokens:         1128266
+[pipeline] bytes/token:    88.6
+[pipeline] tok/KB:         11.55
+[VERIFY] Running: decode_denc_v17 --verify TrainingCorpus\enwik8\enwik8 scratch\enwik8.denc
+decode_denc_v17.exe : 
+At .\run_v17_suite.ps1:141 char:5
++     & $VerifierExe --verify $VerifyTarget $OutPath 2>&1 | Tee-Object  ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+[    0.1s]     1128266 records |   0.10 GB decoded |  1.16 GB/s | Prose: 0% Code: 0% Entropic: 100% 
+
+DENC V17 ��� Decode Stats
+���������������������������������������������������������������������������������������������������������������������������������������������������������
+File: scratch\enwik8.denc
+Records: 1128266
+Payload bytes: 98871977 (0.10 GB)
+Reconstructed bytes: 100000000 (0.10 GB)
+Decode time: 0.087s (1.15 GB/s)
+Bytes verdict: PASS ��� lossless
+Format verdict: PASS ��� strict format valid
+
+Mode Distribution:
+ Prose           0   0.0%
+ Code           0   0.0%
+ Entropic     1128266 100.0%
+
+Token Size Histogram:
+ 0 bytes :       208950
+ 1���16 :       192690
+ 17���32 :       260866
+ 33���64 :       186086
+ 65���128 :       108523
+ 129���256 :        63851
+ 257���512 :        57130
+ 513���1024 :        42302
+ 1025���2048 :         7868
+ 2049���4096 :            0
+ 4097+ :            0
+ Max observed :         2048 bytes
+
+Boundary Counters:
+ Newline boundaries :      1128023
+ Non-newline endings :            1
+ Forced splits :          242
+ Zero-length tokens :       208950
+���������������������������������������������������������������������������������������������������������������������������������������������������������
+VERIFY BYTES:  PASS (100000000 bytes matched, sentinel 0xE0 confirmed)
+VERIFY FORMAT: PASS (strict lattice & cap invariants confirmed)
+[PASS] enwik8 - VERIFY BYTES: PASS & VERIFY FORMAT: PASS (exit 0)
+[CLEAN] Removed scratch file: scratch\enwik8.denc
+
+--------------------------------------------------------------------------------
+[4/14] CORPUS: rust_main_combined.txt (0.24 GB) [SRP=no-srp]
+Input:  TrainingCorpus\rust_main_combined.txt
+Output: scratch\rust_main_combined.denc
+--------------------------------------------------------------------------------
+[ENCODE] Running: delta_v17 TrainingCorpus\rust_main_combined.txt scratch\rust_main_combined.denc --no-srp -v
+delta_v17.exe : 
+At .\run_v17_suite.ps1:122 char:9
++         & $EncoderExe @EncArgs 2>&1 | Tee-Object -FilePath $LogFile - ...
++         ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+=== Semantic Restoration Protocol (SRP) ===
+File: TrainingCorpus\rust_main_combined.txt
+Status: PASSTHROUGH (No SRP triggered)
+Raw \n Density: 0.000%
+===========================================
+
+[17:33:58] Ambiguous or forced scan ��� sampling 5 stratified 2 MB windows across 0.26 GB
+[17:33:59]   [win 1/5] offset=3231761 (  1.3%) len=2000031 | ctrl= 0.0% jsonl=  0.0% ll=  40.2 eos_ws= 1.07/KB 
+eol=56.1% ops=32.2/KB call=11.0/KB dot=22.7/KB weld=33.7/KB u_sc=27.5/KB -> vote=Code
+[17:33:59]   [win 2/5] offset=88189388 ( 34.2%) len=2000062 | ctrl= 0.0% jsonl=  0.0% ll=  38.1 eos_ws= 2.93/KB 
+eol=57.3% ops=30.4/KB call=10.8/KB dot=14.4/KB weld=25.2/KB u_sc=17.3/KB -> vote=Code
+[17:33:59]   [win 3/5] offset=123134859 ( 47.7%) len=2000013 | ctrl= 0.0% jsonl=  0.0% ll=  48.9 eos_ws= 1.15/KB 
+eol=74.1% ops=39.6/KB call=12.1/KB dot= 6.2/KB weld=18.2/KB u_sc=27.4/KB -> vote=Code
+[17:33:59]   [win 4/5] offset=175422780 ( 68.0%) len=2000003 | ctrl= 0.0% jsonl=  0.1% ll=  23.3 eos_ws= 1.73/KB 
+eol=68.8% ops=59.0/KB call=10.9/KB dot= 7.8/KB weld=18.8/KB u_sc= 9.1/KB -> vote=Code
+[17:33:59]   [win 5/5] offset=209192764 ( 81.1%) len=2000030 | ctrl= 0.0% jsonl=  0.0% ll=  32.2 eos_ws= 2.29/KB 
+eol=72.5% ops=32.9/KB call=14.2/KB dot=11.1/KB weld=25.3/KB u_sc=20.0/KB -> vote=Code
+[17:33:59] 5-window majority decision: Code (Prose=0/5, Code=5/5, Entropic=0/5)
+[pipeline] input:  TrainingCorpus\rust_main_combined.txt (257937571 bytes, 
+0.26 GB)
+[pipeline] output: scratch\rust_main_combined.denc
+[pipeline] mode:   Code (reason: sample_scan)
+[pipeline] config: chunk=2097152B, lookahead=4096B, workers=8, buffer_slots=64
+
+[pipeline] === ENCODE COMPLETE ===
+[pipeline] time:           0.157s
+[pipeline] input:          257937571 bytes (0.26 GB)
+[pipeline] output:         265173396 bytes
+[pipeline] ratio:          1.0281x
+[pipeline] throughput:     1.64 GB/s
+[pipeline] chunks:         123
+[pipeline] seam_fallbacks: 0 / 123 (0.0000%)
+[pipeline] tokens:         7267618
+[pipeline] bytes/token:    35.5
+[pipeline] tok/KB:         28.85
+[VERIFY] Running: decode_denc_v17 --verify TrainingCorpus\rust_main_combined.txt scratch\rust_main_combined.denc
+decode_denc_v17.exe : 
+At .\run_v17_suite.ps1:141 char:5
++     & $VerifierExe --verify $VerifyTarget $OutPath 2>&1 | Tee-Object  ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+[    0.4s]     7267618 records |   0.26 GB decoded |  0.65 GB/s | Prose: 0% Code: 100% Entropic: 0% 
+
+DENC V17 ��� Decode Stats
+���������������������������������������������������������������������������������������������������������������������������������������������������������
+File: scratch\rust_main_combined.denc
+Records: 7267618
+Payload bytes: 250601807 (0.25 GB)
+Reconstructed bytes: 257937571 (0.26 GB)
+Decode time: 0.398s (0.65 GB/s)
+Bytes verdict: PASS ��� lossless
+Format verdict: PASS ��� strict format valid
+
+Mode Distribution:
+ Prose           0   0.0%
+ Code     7267618 100.0%
+ Entropic           0   0.0%
+
+Token Size Histogram:
+ 0 bytes :       839652
+ 1���16 :      1788302
+ 17���32 :      1621210
+ 33���64 :      1940050
+ 65���128 :      1042592
+ 129���256 :        21796
+ 257���512 :         2764
+ 513���1024 :         2248
+ 1025���2048 :         9004
+ 2049���4096 :            0
+ 4097+ :            0
+ Max observed :         2048 bytes
+
+Boundary Counters:
+ Newline boundaries :      7262602
+ Non-newline endings :            0
+ Forced splits :         5016
+ Zero-length tokens :       839652
+���������������������������������������������������������������������������������������������������������������������������������������������������������
+VERIFY BYTES:  PASS (257937571 bytes matched, sentinel 0xE0 confirmed)
+VERIFY FORMAT: PASS (strict lattice & cap invariants confirmed)
+[PASS] rust_main_combined.txt - VERIFY BYTES: PASS & VERIFY FORMAT: PASS (exit 0)
+[CLEAN] Removed scratch file: scratch\rust_main_combined.denc
+
+--------------------------------------------------------------------------------
+[5/14] CORPUS: wikitext103_full.txt (0.507 GB) [SRP=no-srp]
+Input:  TrainingCorpus\wikitext103_full.txt
+Output: scratch\wikitext103_full.denc
+--------------------------------------------------------------------------------
+[ENCODE] Running: delta_v17 TrainingCorpus\wikitext103_full.txt scratch\wikitext103_full.denc --no-srp -v
+delta_v17.exe : 
+At .\run_v17_suite.ps1:122 char:9
++         & $EncoderExe @EncArgs 2>&1 | Tee-Object -FilePath $LogFile - ...
++         ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+=== Semantic Restoration Protocol (SRP) ===
+File: TrainingCorpus\wikitext103_full.txt
+Status: PASSTHROUGH (No SRP triggered)
+Raw \n Density: 0.000%
+===========================================
+
+[17:33:59] Ambiguous or forced scan ��� sampling 5 stratified 2 MB windows across 0.54 GB
+[17:33:59]   [win 1/5] offset=89018465 ( 16.4%) len=2000071 | ctrl= 0.0% jsonl=  0.0% ll= 180.0 eos_ws= 6.94/KB eol= 
+3.4% ops= 7.6/KB call= 0.0/KB dot= 0.0/KB weld= 0.0/KB u_sc= 0.0/KB -> vote=Prose
+[17:33:59]   [win 2/5] offset=198589239 ( 36.5%) len=2000487 | ctrl= 0.0% jsonl=  0.0% ll= 179.5 eos_ws= 7.04/KB eol= 
+4.2% ops= 6.7/KB call= 0.0/KB dot= 0.0/KB weld= 0.0/KB u_sc= 0.0/KB -> vote=Prose
+[17:33:59]   [win 3/5] offset=303883020 ( 55.9%) len=2000278 | ctrl= 0.0% jsonl=  0.0% ll= 182.8 eos_ws= 7.02/KB eol= 
+5.1% ops= 7.3/KB call= 0.0/KB dot= 0.0/KB weld= 0.0/KB u_sc= 0.0/KB -> vote=Prose
+[17:33:59]   [win 4/5] offset=364077243 ( 66.9%) len=2000047 | ctrl= 0.0% jsonl=  0.1% ll= 187.3 eos_ws= 7.24/KB eol= 
+3.9% ops= 7.6/KB call= 0.0/KB dot= 0.0/KB weld= 0.0/KB u_sc= 0.0/KB -> vote=Prose
+[17:33:59]   [win 5/5] offset=494741558 ( 90.9%) len=2001372 | ctrl= 0.0% jsonl=  0.0% ll= 195.2 eos_ws= 6.79/KB eol= 
+2.6% ops= 7.4/KB call= 0.0/KB dot= 0.0/KB weld= 0.0/KB u_sc= 0.0/KB -> vote=Prose
+[17:33:59] 5-window majority decision: Prose (Prose=5/5, Code=0/5, Entropic=0/5)
+[pipeline] input:  TrainingCorpus\wikitext103_full.txt (544063276 bytes, 
+0.54 GB)
+[pipeline] output: scratch\wikitext103_full.denc
+[pipeline] mode:   Prose (reason: sample_scan)
+[pipeline] config: chunk=2097152B, lookahead=4096B, workers=8, buffer_slots=64
+
+[pipeline] === ENCODE COMPLETE ===
+[pipeline] time:           0.255s
+[pipeline] input:          544063276 bytes (0.54 GB)
+[pipeline] output:         554040935 bytes
+[pipeline] ratio:          1.0183x
+[pipeline] throughput:     2.13 GB/s
+[pipeline] chunks:         260
+[pipeline] seam_fallbacks: 0 / 260 (0.0000%)
+[pipeline] tokens:         4020653
+[pipeline] bytes/token:    135.3
+[pipeline] tok/KB:         7.57
+[VERIFY] Running: decode_denc_v17 --verify TrainingCorpus\wikitext103_full.txt scratch\wikitext103_full.denc
+decode_denc_v17.exe : 
+At .\run_v17_suite.ps1:141 char:5
++     & $VerifierExe --verify $VerifyTarget $OutPath 2>&1 | Tee-Object  ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+[    0.4s]     4020653 records |   0.54 GB decoded |  1.54 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+
+DENC V17 ��� Decode Stats
+���������������������������������������������������������������������������������������������������������������������������������������������������������
+File: scratch\wikitext103_full.denc
+Records: 4020653
+Payload bytes: 544063276 (0.54 GB)
+Reconstructed bytes: 544063276 (0.54 GB)
+Decode time: 0.353s (1.54 GB/s)
+Bytes verdict: PASS ��� lossless
+Format verdict: PASS ��� strict format valid
+
+Mode Distribution:
+ Prose     4020653 100.0%
+ Code           0   0.0%
+ Entropic           0   0.0%
+
+Token Size Histogram:
+ 0 bytes :            0
+ 1���16 :        46068
+ 17���32 :       223186
+ 33���64 :       447462
+ 65���128 :      1390799
+ 129���256 :      1639500
+ 257���512 :       259242
+ 513���1024 :        13937
+ 1025���2048 :          459
+ 2049���4096 :            0
+ 4097+ :            0
+ Max observed :         2048 bytes
+
+Boundary Counters:
+ Newline boundaries :            0
+ Non-newline endings :      4020649
+ Forced splits :            4
+ Zero-length tokens :            0
+���������������������������������������������������������������������������������������������������������������������������������������������������������
+VERIFY BYTES:  PASS (544063276 bytes matched, sentinel 0xE0 confirmed)
+VERIFY FORMAT: PASS (strict lattice & cap invariants confirmed)
+[PASS] wikitext103_full.txt - VERIFY BYTES: PASS & VERIFY FORMAT: PASS (exit 0)
+[CLEAN] Removed scratch file: scratch\wikitext103_full.denc
+
+--------------------------------------------------------------------------------
+[6/14] CORPUS: enwik9 (0.931 GB) [SRP=no-srp]
+Input:  TrainingCorpus\enwik9\enwik9
+Output: scratch\enwik9.denc
+--------------------------------------------------------------------------------
+[ENCODE] Running: delta_v17 TrainingCorpus\enwik9\enwik9 scratch\enwik9.denc --no-srp -v
+delta_v17.exe : 
+At .\run_v17_suite.ps1:122 char:9
++         & $EncoderExe @EncArgs 2>&1 | Tee-Object -FilePath $LogFile - ...
++         ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+=== Semantic Restoration Protocol (SRP) ===
+File: TrainingCorpus\enwik9\enwik9
+Status: PASSTHROUGH (No SRP triggered)
+Raw \n Density: 0.000%
+===========================================
+
+[17:34:00] Ambiguous or forced scan ��� sampling 5 stratified 2 MB windows across 1.00 GB
+[17:34:00]   [win 1/5] offset=109236319 ( 10.9%) len=2000036 | ctrl= 0.0% jsonl= 15.6% ll=  83.8 eos_ws= 5.36/KB 
+eol=32.2% ops=63.3/KB call= 0.1/KB dot= 1.9/KB weld= 2.0/KB u_sc= 0.4/KB -> vote=Entropic
+[17:34:00]   [win 2/5] offset=207258122 ( 20.7%) len=2000076 | ctrl= 0.0% jsonl= 10.2% ll=  88.9 eos_ws= 4.82/KB 
+eol=42.3% ops=59.3/KB call= 0.0/KB dot= 2.8/KB weld= 2.9/KB u_sc= 0.6/KB -> vote=Entropic
+[17:34:00]   [win 3/5] offset=554882155 ( 55.5%) len=2000016 | ctrl= 0.0% jsonl=  7.4% ll=  98.8 eos_ws= 7.17/KB eol= 
+9.9% ops=63.6/KB call= 0.1/KB dot= 0.6/KB weld= 0.8/KB u_sc= 0.1/KB -> vote=Prose
+[17:34:00]   [win 4/5] offset=684738638 ( 68.5%) len=2000241 | ctrl= 0.0% jsonl=  9.9% ll=  84.0 eos_ws= 5.03/KB 
+eol=29.4% ops=57.8/KB call= 0.1/KB dot= 1.4/KB weld= 1.5/KB u_sc= 0.4/KB -> vote=Entropic
+[17:34:00]   [win 5/5] offset=806385711 ( 80.6%) len=2000255 | ctrl= 0.0% jsonl=  6.8% ll=  56.4 eos_ws= 4.41/KB 
+eol=38.1% ops=87.4/KB call= 0.1/KB dot= 1.0/KB weld= 1.1/KB u_sc= 0.3/KB -> vote=Code
+[17:34:00] 5-window majority decision: Entropic (Prose=1/5, Code=1/5, Entropic=3/5)
+[pipeline] input:  TrainingCorpus\enwik9\enwik9 (1000000000 bytes, 1.00 GB)
+[pipeline] output: scratch\enwik9.denc
+[pipeline] mode:   Entropic (reason: sample_scan)
+[pipeline] config: chunk=2097152B, lookahead=4096B, workers=8, buffer_slots=64
+
+[pipeline] === ENCODE COMPLETE ===
+[pipeline] time:           0.491s
+[pipeline] input:          1000000000 bytes (1.00 GB)
+[pipeline] output:         1014876679 bytes
+[pipeline] ratio:          1.0149x
+[pipeline] throughput:     2.03 GB/s
+[pipeline] chunks:         477
+[pipeline] seam_fallbacks: 0 / 477 (0.0000%)
+[pipeline] tokens:         13148859
+[pipeline] bytes/token:    76.1
+[pipeline] tok/KB:         13.46
+[VERIFY] Running: decode_denc_v17 --verify TrainingCorpus\enwik9\enwik9 scratch\enwik9.denc
+decode_denc_v17.exe : 
+At .\run_v17_suite.ps1:141 char:5
++     & $VerifierExe --verify $VerifyTarget $OutPath 2>&1 | Tee-Object  ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+[    0.6s]    10000000 records |   0.79 GB decoded |  1.21 GB/s | Prose: 0% Code: 0% Entropic: 100% 
+[    0.8s]    13148859 records |   1.00 GB decoded |  1.18 GB/s | Prose: 0% Code: 0% Entropic: 100% 
+
+DENC V17 ��� Decode Stats
+���������������������������������������������������������������������������������������������������������������������������������������������������������
+File: scratch\enwik9.denc
+Records: 13148859
+Payload bytes: 986852975 (0.99 GB)
+Reconstructed bytes: 1000000000 (1.00 GB)
+Decode time: 0.848s (1.18 GB/s)
+Bytes verdict: PASS ��� lossless
+Format verdict: PASS ��� strict format valid
+
+Mode Distribution:
+ Prose           0   0.0%
+ Code           0   0.0%
+ Entropic    13148859 100.0%
+
+Token Size Histogram:
+ 0 bytes :      2226603
+ 1���16 :      2452828
+ 17���32 :      3130613
+ 33���64 :      2418650
+ 65���128 :      1203690
+ 129���256 :       688294
+ 257���512 :       622402
+ 513���1024 :       352714
+ 1025���2048 :        53065
+ 2049���4096 :            0
+ 4097+ :            0
+ Max observed :         2048 bytes
+
+Boundary Counters:
+ Newline boundaries :     13147025
+ Non-newline endings :            1
+ Forced splits :         1833
+ Zero-length tokens :      2226603
+���������������������������������������������������������������������������������������������������������������������������������������������������������
+VERIFY BYTES:  PASS (1000000000 bytes matched, sentinel 0xE0 confirmed)
+VERIFY FORMAT: PASS (strict lattice & cap invariants confirmed)
+[PASS] enwik9 - VERIFY BYTES: PASS & VERIFY FORMAT: PASS (exit 0)
+[CLEAN] Removed scratch file: scratch\enwik9.denc
+
+--------------------------------------------------------------------------------
+[7/14] CORPUS: pile_1gb.txt (1 GB) [SRP=no-srp]
+Input:  TrainingCorpus\pile_1gb.txt
+Output: scratch\pile_1gb.denc
+--------------------------------------------------------------------------------
+[ENCODE] Running: delta_v17 TrainingCorpus\pile_1gb.txt scratch\pile_1gb.denc --no-srp -v
+delta_v17.exe : 
+At .\run_v17_suite.ps1:122 char:9
++         & $EncoderExe @EncArgs 2>&1 | Tee-Object -FilePath $LogFile - ...
++         ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+=== Semantic Restoration Protocol (SRP) ===
+File: TrainingCorpus\pile_1gb.txt
+Status: PASSTHROUGH (No SRP triggered)
+Raw \n Density: 0.000%
+===========================================
+
+[17:34:02] Ambiguous or forced scan ��� sampling 5 stratified 2 MB windows across 1.07 GB
+[17:34:02]   [win 1/5] offset=82380053 (  7.7%) len=2001172 | ctrl= 0.0% jsonl=  0.4% ll=  77.0 eos_ws= 7.18/KB 
+eol=20.5% ops=19.7/KB call= 1.4/KB dot= 2.0/KB weld= 3.4/KB u_sc= 1.5/KB -> vote=Entropic
+[17:34:02]   [win 2/5] offset=325000427 ( 30.3%) len=2000017 | ctrl= 0.0% jsonl=  0.7% ll=  84.1 eos_ws= 6.80/KB 
+eol=20.6% ops=19.9/KB call= 1.5/KB dot= 1.1/KB weld= 2.5/KB u_sc= 0.8/KB -> vote=Entropic
+[17:34:02]   [win 3/5] offset=442026738 ( 41.2%) len=2000021 | ctrl= 0.0% jsonl=  0.3% ll=  95.2 eos_ws= 7.13/KB 
+eol=27.0% ops=18.2/KB call= 1.5/KB dot= 1.4/KB weld= 2.9/KB u_sc= 2.0/KB -> vote=Entropic
+[17:34:02]   [win 4/5] offset=763144538 ( 71.1%) len=2000011 | ctrl= 0.0% jsonl=  0.2% ll=  93.9 eos_ws= 6.66/KB 
+eol=27.1% ops=44.9/KB call= 2.0/KB dot= 1.2/KB weld= 3.2/KB u_sc= 3.0/KB -> vote=Entropic
+[17:34:02]   [win 5/5] offset=1008191150 ( 93.9%) len=2000096 | ctrl= 0.0% jsonl=  0.2% ll=  89.2 eos_ws= 6.32/KB 
+eol=35.0% ops=25.1/KB call= 2.6/KB dot= 2.4/KB weld= 5.1/KB u_sc= 2.6/KB -> vote=Entropic
+[17:34:02] 5-window majority decision: Entropic (Prose=0/5, Code=0/5, Entropic=5/5)
+[pipeline] input:  TrainingCorpus\pile_1gb.txt (1073741824 bytes, 1.07 GB)
+[pipeline] output: scratch\pile_1gb.denc
+[pipeline] mode:   Entropic (reason: sample_scan)
+[pipeline] config: chunk=2097152B, lookahead=4096B, workers=8, buffer_slots=64
+
+[pipeline] === ENCODE COMPLETE ===
+[pipeline] time:           0.500s
+[pipeline] input:          1073741824 bytes (1.07 GB)
+[pipeline] output:         1075397701 bytes
+[pipeline] ratio:          1.0015x
+[pipeline] throughput:     2.15 GB/s
+[pipeline] chunks:         512
+[pipeline] seam_fallbacks: 0 / 512 (0.0000%)
+[pipeline] tokens:         12385743
+[pipeline] bytes/token:    86.7
+[pipeline] tok/KB:         11.81
+[VERIFY] Running: decode_denc_v17 --verify TrainingCorpus\pile_1gb.txt scratch\pile_1gb.denc
+decode_denc_v17.exe : 
+At .\run_v17_suite.ps1:141 char:5
++     & $VerifierExe --verify $VerifyTarget $OutPath 2>&1 | Tee-Object  ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+[    0.7s]    10000000 records |   0.87 GB decoded |  1.28 GB/s | Prose: 0% Code: 0% Entropic: 100% 
+[    0.8s]    12385743 records |   1.07 GB decoded |  1.28 GB/s | Prose: 0% Code: 0% Entropic: 100% 
+
+DENC V17 ��� Decode Stats
+���������������������������������������������������������������������������������������������������������������������������������������������������������
+File: scratch\pile_1gb.denc
+Records: 12385743
+Payload bytes: 1049014140 (1.05 GB)
+Reconstructed bytes: 1073741824 (1.07 GB)
+Decode time: 0.836s (1.28 GB/s)
+Bytes verdict: PASS ��� lossless
+Format verdict: PASS ��� strict format valid
+
+Mode Distribution:
+ Prose           0   0.0%
+ Code           0   0.0%
+ Entropic    12385743 100.0%
+
+Token Size Histogram:
+ 0 bytes :      3217347
+ 1���16 :      1975791
+ 17���32 :      1508566
+ 33���64 :      2134315
+ 65���128 :      1946353
+ 129���256 :       637538
+ 257���512 :       507922
+ 513���1024 :       313800
+ 1025���2048 :       144111
+ 2049���4096 :            0
+ 4097+ :            0
+ Max observed :         2048 bytes
+
+Boundary Counters:
+ Newline boundaries :     12363842
+ Non-newline endings :            1
+ Forced splits :        21900
+ Zero-length tokens :      3217347
+���������������������������������������������������������������������������������������������������������������������������������������������������������
+VERIFY BYTES:  PASS (1073741824 bytes matched, sentinel 0xE0 confirmed)
+VERIFY FORMAT: PASS (strict lattice & cap invariants confirmed)
+[PASS] pile_1gb.txt - VERIFY BYTES: PASS & VERIFY FORMAT: PASS (exit 0)
+[CLEAN] Removed scratch file: scratch\pile_1gb.denc
+
+--------------------------------------------------------------------------------
+[8/14] CORPUS: linux_combined.txt (1.29 GB) [SRP=no-srp]
+Input:  TrainingCorpus\linux_combined.txt
+Output: scratch\linux_combined.denc
+--------------------------------------------------------------------------------
+[ENCODE] Running: delta_v17 TrainingCorpus\linux_combined.txt scratch\linux_combined.denc --no-srp -v
+delta_v17.exe : 
+At .\run_v17_suite.ps1:122 char:9
++         & $EncoderExe @EncArgs 2>&1 | Tee-Object -FilePath $LogFile - ...
++         ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+=== Semantic Restoration Protocol (SRP) ===
+File: TrainingCorpus\linux_combined.txt
+Status: PASSTHROUGH (No SRP triggered)
+Raw \n Density: 0.000%
+===========================================
+
+[17:34:03] Ambiguous or forced scan ��� sampling 5 stratified 2 MB windows across 1.38 GB
+[17:34:03]   [win 1/5] offset=40542223 (  2.9%) len=2000031 | ctrl= 0.0% jsonl=  0.0% ll=  25.7 eos_ws= 1.45/KB 
+eol=62.4% ops=33.1/KB call=10.6/KB dot= 5.6/KB weld=16.2/KB u_sc=42.4/KB -> vote=Code
+[17:34:03]   [win 2/5] offset=434439354 ( 31.4%) len=2000108 | ctrl= 0.0% jsonl=  0.0% ll= 105.7 eos_ws= 0.00/KB eol= 
+0.0% ops= 8.4/KB call= 0.0/KB dot= 0.0/KB weld= 0.0/KB u_sc=45.7/KB -> vote=Code
+[17:34:03]   [win 3/5] offset=606038393 ( 43.8%) len=2000091 | ctrl= 0.0% jsonl=  0.0% ll= 108.1 eos_ws= 0.00/KB eol= 
+0.0% ops= 8.2/KB call= 0.0/KB dot= 0.0/KB weld= 0.0/KB u_sc=73.3/KB -> vote=Code
+[17:34:03]   [win 4/5] offset=915951103 ( 66.1%) len=2000018 | ctrl= 0.0% jsonl=  0.0% ll=  29.4 eos_ws= 1.14/KB 
+eol=58.7% ops=25.7/KB call= 6.5/KB dot= 6.5/KB weld=13.0/KB u_sc=81.0/KB -> vote=Code
+[17:34:03]   [win 5/5] offset=1239798437 ( 89.5%) len=2000021 | ctrl= 0.0% jsonl=  0.0% ll=  27.4 eos_ws= 2.85/KB 
+eol=60.7% ops=23.7/KB call= 9.9/KB dot= 6.2/KB weld=16.1/KB u_sc=39.7/KB -> vote=Code
+[17:34:03] 5-window majority decision: Code (Prose=0/5, Code=5/5, Entropic=0/5)
+[pipeline] input:  TrainingCorpus\linux_combined.txt (1384924987 bytes, 
+1.38 GB)
+[pipeline] output: scratch\linux_combined.denc
+[pipeline] mode:   Code (reason: sample_scan)
+[pipeline] config: chunk=2097152B, lookahead=4096B, workers=8, buffer_slots=64
+
+[pipeline] === ENCODE COMPLETE ===
+[pipeline] time:           0.612s
+[pipeline] input:          1384924987 bytes (1.38 GB)
+[pipeline] output:         1421456909 bytes
+[pipeline] ratio:          1.0264x
+[pipeline] throughput:     2.26 GB/s
+[pipeline] chunks:         661
+[pipeline] seam_fallbacks: 0 / 661 (0.0000%)
+[pipeline] tokens:         36568143
+[pipeline] bytes/token:    37.9
+[pipeline] tok/KB:         27.04
+[VERIFY] Running: decode_denc_v17 --verify TrainingCorpus\linux_combined.txt scratch\linux_combined.denc
+decode_denc_v17.exe : 
+At .\run_v17_suite.ps1:141 char:5
++     & $VerifierExe --verify $VerifyTarget $OutPath 2>&1 | Tee-Object  ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+[    0.6s]    10000000 records |   0.54 GB decoded |  0.96 GB/s | Prose: 0% Code: 100% Entropic: 0% 
+[    1.1s]    20000000 records |   0.91 GB decoded |  0.83 GB/s | Prose: 0% Code: 100% Entropic: 0% 
+[    1.6s]    30000000 records |   1.20 GB decoded |  0.73 GB/s | Prose: 0% Code: 100% Entropic: 0% 
+[    2.0s]    36568143 records |   1.38 GB decoded |  0.70 GB/s | Prose: 0% Code: 100% Entropic: 0% 
+
+DENC V17 ��� Decode Stats
+���������������������������������������������������������������������������������������������������������������������������������������������������������
+File: scratch\linux_combined.denc
+Records: 36568143
+Payload bytes: 1348292820 (1.35 GB)
+Reconstructed bytes: 1384924987 (1.38 GB)
+Decode time: 1.984s (0.70 GB/s)
+Bytes verdict: PASS ��� lossless
+Format verdict: PASS ��� strict format valid
+
+Mode Distribution:
+ Prose           0   0.0%
+ Code    36568143 100.0%
+ Entropic           0   0.0%
+
+Token Size Histogram:
+ 0 bytes :      4606761
+ 1���16 :      7587391
+ 17���32 :      7289450
+ 33���64 :     10840236
+ 65���128 :      6218019
+ 129���256 :        25889
+ 257���512 :          364
+ 513���1024 :           23
+ 1025���2048 :           10
+ 2049���4096 :            0
+ 4097+ :            0
+ Max observed :         1291 bytes
+
+Boundary Counters:
+ Newline boundaries :     36568143
+ Non-newline endings :            0
+ Forced splits :            0
+ Zero-length tokens :      4606761
+���������������������������������������������������������������������������������������������������������������������������������������������������������
+VERIFY BYTES:  PASS (1384924987 bytes matched, sentinel 0xE0 confirmed)
+VERIFY FORMAT: PASS (strict lattice & cap invariants confirmed)
+[PASS] linux_combined.txt - VERIFY BYTES: PASS & VERIFY FORMAT: PASS (exit 0)
+[CLEAN] Removed scratch file: scratch\linux_combined.denc
+
+--------------------------------------------------------------------------------
+[9/14] CORPUS: crawl_chunk_01.txt (SRP-lite) (2.702 GB) [SRP=srp-lite]
+Input:  TrainingCorpus\crawl_chunk_01.txt
+Output: scratch\crawl_chunk_01_srp_lite.denc
+--------------------------------------------------------------------------------
+[ENCODE] Running: delta_v17 TrainingCorpus\crawl_chunk_01.txt scratch\crawl_chunk_01_srp_lite.denc --keep-srp -v
+delta_v17.exe : [SRP] SRP-lite triggered ��� restoring 2901049464 bytes...
+At .\run_v17_suite.ps1:122 char:9
++         & $EncoderExe @EncArgs 2>&1 | Tee-Object -FilePath $LogFile - ...
++         ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([SRP] SRP-lite ...049464 bytes...:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+[SRP-lite] 2552/2767 MB (92%) | 1275.7 MB/s | 2.0s elapsed
+[SRP] Complete ��� 2767 MB processed in 2.2s
+
+=== Semantic Restoration Protocol (SRP) ===
+File: TrainingCorpus\crawl_chunk_01.txt
+Status: ACTIVATED (SRP-lite)
+Raw \n Density: 0.357% (> 0.5% threshold or high escape density)
+Escapes Replaced: 14536958
+Sample Output: "{"text":"After the martyrdom of St. Boniface, Vergilius was made Bishop of Salzburg (766 or 767) and 
+laboured successfully for t..."
+===========================================
+
+[17:34:08] Ambiguous or forced scan ��� sampling 5 stratified 2 MB windows across 2.89 GB
+[17:34:08]   [win 1/5] offset=556347912 ( 19.3%) len=2001069 | ctrl= 0.0% jsonl=  0.4% ll= 237.0 eos_ws= 7.84/KB eol= 
+8.8% ops= 1.5/KB call= 0.0/KB dot= 1.0/KB weld= 1.0/KB u_sc= 0.1/KB -> vote=Prose
+[17:34:08]   [win 2/5] offset=1072668382 ( 37.2%) len=2000285 | ctrl= 0.0% jsonl=  0.5% ll= 239.2 eos_ws= 7.86/KB eol= 
+8.4% ops= 1.3/KB call= 0.0/KB dot= 0.9/KB weld= 0.9/KB u_sc= 0.1/KB -> vote=Prose
+[17:34:08]   [win 3/5] offset=1293008166 ( 44.8%) len=2000449 | ctrl= 0.0% jsonl=  0.5% ll= 249.0 eos_ws= 7.75/KB eol= 
+9.0% ops= 1.3/KB call= 0.0/KB dot= 0.9/KB weld= 0.9/KB u_sc= 0.1/KB -> vote=Prose
+[17:34:08]   [win 4/5] offset=2267745221 ( 78.6%) len=2000415 | ctrl= 0.0% jsonl=  0.5% ll= 250.1 eos_ws= 7.72/KB eol= 
+9.1% ops= 1.4/KB call= 0.0/KB dot= 0.9/KB weld= 0.9/KB u_sc= 0.1/KB -> vote=Prose
+[17:34:08]   [win 5/5] offset=2503301783 ( 86.7%) len=2000103 | ctrl= 0.0% jsonl=  0.5% ll= 237.7 eos_ws= 7.78/KB eol= 
+8.6% ops= 1.4/KB call= 0.0/KB dot= 1.0/KB weld= 1.0/KB u_sc= 0.1/KB -> vote=Prose
+[17:34:08] 5-window majority decision: Prose (Prose=5/5, Code=0/5, Entropic=0/5)
+[pipeline] input:  TrainingCorpus\crawl_chunk_01.txt (2886510730 bytes, 
+2.89 GB)
+[pipeline] output: scratch\crawl_chunk_01_srp_lite.denc
+[pipeline] mode:   Prose (reason: sample_scan)
+[pipeline] config: chunk=2097152B, lookahead=4096B, workers=8, buffer_slots=64
+
+[pipeline] === ENCODE COMPLETE ===
+[pipeline] time:           0.886s
+[pipeline] input:          2886510730 bytes (2.89 GB)
+[pipeline] output:         2941997951 bytes
+[pipeline] ratio:          1.0192x
+[pipeline] throughput:     3.26 GB/s
+[pipeline] chunks:         1377
+[pipeline] seam_fallbacks: 8 / 1377 (0.5810%)
+[pipeline] tokens:         22845075
+[pipeline] bytes/token:    126.4
+[pipeline] tok/KB:         8.10
+[META] Provenance sidecar (scratch\crawl_chunk_01_srp_lite.denc.meta.json):
+{
+  "chosen_mode": "prose",
+  "chunk_size_bytes": 2097152,
+  "encoded_target_bytes": 2886510730,
+  "encoded_target_sha256": "eacf278e6060a392cf6cb1b4fd3f4e2269e8ee852cde7afd2e1b144dfe0e15aa",
+  "escape_sequences_replaced": 14536958,
+  "mode_reason": "sample_scan",
+  "original_bytes": 2901049464,
+  "original_extension": "txt",
+  "original_path": "TrainingCorpus\\crawl_chunk_01.txt",
+  "seam_lookahead_bytes": 4096,
+  "skipped_lines": 0,
+  "srp_mode": "lite"
+}
+[VERIFY] Running: decode_denc_v17 --verify scratch\crawl_chunk_01_srp_lite.denc.srp.tmp scratch\crawl_chunk_01_srp_lite.denc
+decode_denc_v17.exe : 
+At .\run_v17_suite.ps1:141 char:5
++     & $VerifierExe --verify $VerifyTarget $OutPath 2>&1 | Tee-Object  ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+[    0.9s]    10000000 records |   1.26 GB decoded |  1.42 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[    1.8s]    20000000 records |   2.53 GB decoded |  1.42 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[    2.0s]    22845075 records |   2.89 GB decoded |  1.43 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+
+DENC V17 ��� Decode Stats
+���������������������������������������������������������������������������������������������������������������������������������������������������������
+File: scratch\crawl_chunk_01_srp_lite.denc
+Records: 22845075
+Payload bytes: 2886510730 (2.89 GB)
+Reconstructed bytes: 2886510730 (2.89 GB)
+Decode time: 2.018s (1.43 GB/s)
+Bytes verdict: PASS ��� lossless
+Format verdict: PASS ��� strict format valid
+
+Mode Distribution:
+ Prose    22845075 100.0%
+ Code           0   0.0%
+ Entropic           0   0.0%
+
+Token Size Histogram:
+ 0 bytes :            0
+ 1���16 :       479747
+ 17���32 :      1034827
+ 33���64 :      3386103
+ 65���128 :      8265340
+ 129���256 :      8350626
+ 257���512 :      1305053
+ 513���1024 :        21908
+ 1025���2048 :         1471
+ 2049���4096 :            0
+ 4097+ :            0
+ Max observed :         2048 bytes
+
+Boundary Counters:
+ Newline boundaries :            0
+ Non-newline endings :     22844877
+ Forced splits :          198
+ Zero-length tokens :            0
+���������������������������������������������������������������������������������������������������������������������������������������������������������
+VERIFY BYTES:  PASS (2886510730 bytes matched, sentinel 0xE0 confirmed)
+VERIFY FORMAT: PASS (strict lattice & cap invariants confirmed)
+[PASS] crawl_chunk_01.txt (SRP-lite) - VERIFY BYTES: PASS & VERIFY FORMAT: PASS (exit 0)
+[CLEAN] Removed scratch file: scratch\crawl_chunk_01_srp_lite.denc
+[CLEAN] Removed SRP temp file: scratch\crawl_chunk_01_srp_lite.denc.srp.tmp
+[CLEAN] Removed SRP sidecar: scratch\crawl_chunk_01_srp_lite.denc.meta.json
+
+--------------------------------------------------------------------------------
+[10/14] CORPUS: crawl_chunk_01.txt (SRP-text) (2.702 GB) [SRP=srp-text]
+Input:  TrainingCorpus\crawl_chunk_01.txt
+Output: scratch\crawl_chunk_01_srp_text.denc
+--------------------------------------------------------------------------------
+[ENCODE] Running: delta_v17 TrainingCorpus\crawl_chunk_01.txt scratch\crawl_chunk_01_srp_text.denc --srp-text --keep-srp -v
+delta_v17.exe : [SRP] SRP-text triggered ��� restoring 2901049464 bytes...
+At .\run_v17_suite.ps1:122 char:9
++         & $EncoderExe @EncArgs 2>&1 | Tee-Object -FilePath $LogFile - ...
++         ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([SRP] SRP-text ...049464 bytes...:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+[SRP] Complete ��� 2767 MB processed in 3.8s
+
+=== Semantic Restoration Protocol (SRP) ===
+File: TrainingCorpus\crawl_chunk_01.txt
+Status: ACTIVATED (SRP-text / Clean Path)
+Raw \n Density: 0.357%
+Escapes Replaced: 14548397
+Sample Output: "After the martyrdom of St. Boniface, Vergilius was made Bishop of Salzburg (766 or 767) and laboured 
+successfully for the upbuil..."
+===========================================
+
+[17:34:16] Ambiguous or forced scan ��� sampling 5 stratified 2 MB windows across 2.73 GB
+[17:34:16]   [win 1/5] offset=499507334 ( 18.3%) len=2000210 | ctrl= 0.0% jsonl=  0.0% ll= 233.2 eos_ws= 8.56/KB eol= 
+0.0% ops= 0.7/KB call= 0.0/KB dot= 0.2/KB weld= 0.2/KB u_sc= 0.0/KB -> vote=Prose
+[17:34:16]   [win 2/5] offset=1050021875 ( 38.4%) len=2000371 | ctrl= 0.0% jsonl=  0.0% ll= 235.1 eos_ws= 8.84/KB eol= 
+0.0% ops= 0.6/KB call= 0.0/KB dot= 0.1/KB weld= 0.1/KB u_sc= 0.0/KB -> vote=Prose
+[17:34:16]   [win 3/5] offset=1406111902 ( 51.4%) len=2000067 | ctrl= 0.0% jsonl=  0.0% ll= 231.8 eos_ws= 8.67/KB eol= 
+0.0% ops= 0.6/KB call= 0.0/KB dot= 0.1/KB weld= 0.1/KB u_sc= 0.0/KB -> vote=Prose
+[17:34:16]   [win 4/5] offset=2140516244 ( 78.3%) len=2000154 | ctrl= 0.0% jsonl=  0.0% ll= 232.1 eos_ws= 8.89/KB eol= 
+0.0% ops= 0.6/KB call= 0.0/KB dot= 0.1/KB weld= 0.1/KB u_sc= 0.0/KB -> vote=Prose
+[17:34:16]   [win 5/5] offset=2196856813 ( 80.4%) len=2000046 | ctrl= 0.0% jsonl=  0.0% ll= 245.9 eos_ws= 8.60/KB eol= 
+0.0% ops= 0.6/KB call= 0.0/KB dot= 0.1/KB weld= 0.2/KB u_sc= 0.0/KB -> vote=Prose
+[17:34:16] 5-window majority decision: Prose (Prose=5/5, Code=0/5, Entropic=0/5)
+[pipeline] input:  TrainingCorpus\crawl_chunk_01.txt (2733670128 bytes, 
+2.73 GB)
+[pipeline] output: scratch\crawl_chunk_01_srp_text.denc
+[pipeline] mode:   Prose (reason: srp_text_forced_scan)
+[pipeline] config: chunk=2097152B, lookahead=4096B, workers=8, buffer_slots=64
+
+[pipeline] === ENCODE COMPLETE ===
+[pipeline] time:           1.003s
+[pipeline] input:          2733670128 bytes (2.73 GB)
+[pipeline] output:         2788433680 bytes
+[pipeline] ratio:          1.0200x
+[pipeline] throughput:     2.72 GB/s
+[pipeline] chunks:         1304
+[pipeline] seam_fallbacks: 4 / 1304 (0.3067%)
+[pipeline] tokens:         22839635
+[pipeline] bytes/token:    119.7
+[pipeline] tok/KB:         8.56
+[META] Provenance sidecar (scratch\crawl_chunk_01_srp_text.denc.meta.json):
+{
+  "chosen_mode": "prose",
+  "chunk_size_bytes": 2097152,
+  "encoded_target_bytes": 2733670128,
+  "encoded_target_sha256": "2cc9346db0ff5887af163371bf346a1a881f16c6ffa57b0d5740e597da92a62c",
+  "escape_sequences_replaced": 14548397,
+  "mode_reason": "srp_text_forced_scan",
+  "original_bytes": 2901049464,
+  "original_extension": "txt",
+  "original_path": "TrainingCorpus\\crawl_chunk_01.txt",
+  "seam_lookahead_bytes": 4096,
+  "skipped_lines": 0,
+  "srp_mode": "text"
+}
+[VERIFY] Running: decode_denc_v17 --verify scratch\crawl_chunk_01_srp_text.denc.srp.tmp scratch\crawl_chunk_01_srp_text.denc
+decode_denc_v17.exe : 
+At .\run_v17_suite.ps1:141 char:5
++     & $VerifierExe --verify $VerifyTarget $OutPath 2>&1 | Tee-Object  ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+[    0.9s]    10000000 records |   1.20 GB decoded |  1.37 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[    1.7s]    20000000 records |   2.39 GB decoded |  1.37 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[    2.0s]    22839635 records |   2.73 GB decoded |  1.38 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+
+DENC V17 ��� Decode Stats
+���������������������������������������������������������������������������������������������������������������������������������������������������������
+File: scratch\crawl_chunk_01_srp_text.denc
+Records: 22839635
+Payload bytes: 2733670128 (2.73 GB)
+Reconstructed bytes: 2733670128 (2.73 GB)
+Decode time: 1.986s (1.38 GB/s)
+Bytes verdict: PASS ��� lossless
+Format verdict: PASS ��� strict format valid
+
+Mode Distribution:
+ Prose    22839635 100.0%
+ Code           0   0.0%
+ Entropic           0   0.0%
+
+Token Size Histogram:
+ 0 bytes :            0
+ 1���16 :       507180
+ 17���32 :      1100852
+ 33���64 :      3612932
+ 65���128 :      8656192
+ 129���256 :      8036231
+ 257���512 :       907907
+ 513���1024 :        16948
+ 1025���2048 :         1393
+ 2049���4096 :            0
+ 4097+ :            0
+ Max observed :         2048 bytes
+
+Boundary Counters:
+ Newline boundaries :            0
+ Non-newline endings :     22839440
+ Forced splits :          195
+ Zero-length tokens :            0
+���������������������������������������������������������������������������������������������������������������������������������������������������������
+VERIFY BYTES:  PASS (2733670128 bytes matched, sentinel 0xE0 confirmed)
+VERIFY FORMAT: PASS (strict lattice & cap invariants confirmed)
+[PASS] crawl_chunk_01.txt (SRP-text) - VERIFY BYTES: PASS & VERIFY FORMAT: PASS (exit 0)
+[CLEAN] Removed scratch file: scratch\crawl_chunk_01_srp_text.denc
+[CLEAN] Removed SRP temp file: scratch\crawl_chunk_01_srp_text.denc.srp.tmp
+[CLEAN] Removed SRP sidecar: scratch\crawl_chunk_01_srp_text.denc.meta.json
+
+--------------------------------------------------------------------------------
+[11/14] CORPUS: python_codeparrot.txt (4.959 GB) [SRP=no-srp]
+Input:  TrainingCorpus\python_codeparrot.txt
+Output: scratch\python_codeparrot.denc
+--------------------------------------------------------------------------------
+[ENCODE] Running: delta_v17 TrainingCorpus\python_codeparrot.txt scratch\python_codeparrot.denc --no-srp -v
+delta_v17.exe : 
+At .\run_v17_suite.ps1:122 char:9
++         & $EncoderExe @EncArgs 2>&1 | Tee-Object -FilePath $LogFile - ...
++         ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+=== Semantic Restoration Protocol (SRP) ===
+File: TrainingCorpus\python_codeparrot.txt
+Status: PASSTHROUGH (No SRP triggered)
+Raw \n Density: 0.000%
+===========================================
+
+[17:34:20] Ambiguous or forced scan ��� sampling 5 stratified 2 MB windows across 5.32 GB
+[17:34:20]   [win 1/5] offset=735830021 ( 13.8%) len=2000024 | ctrl= 0.0% jsonl=  0.1% ll=  39.8 eos_ws= 1.90/KB 
+eol=50.4% ops=25.4/KB call=12.1/KB dot=13.9/KB weld=26.1/KB u_sc=15.2/KB -> vote=Code
+[17:34:20]   [win 2/5] offset=1613938742 ( 30.3%) len=2000063 | ctrl= 0.0% jsonl=  0.2% ll=  37.3 eos_ws= 2.04/KB 
+eol=47.8% ops=30.0/KB call=10.9/KB dot=10.9/KB weld=21.7/KB u_sc=14.4/KB -> vote=Code
+[17:34:20]   [win 3/5] offset=2552135780 ( 47.9%) len=2000030 | ctrl= 0.0% jsonl=  0.0% ll=  37.4 eos_ws= 1.70/KB 
+eol=50.2% ops=21.6/KB call=11.3/KB dot=10.4/KB weld=21.6/KB u_sc=13.6/KB -> vote=Code
+[17:34:20]   [win 4/5] offset=4036878501 ( 75.8%) len=2000018 | ctrl= 0.0% jsonl=  0.1% ll=  38.1 eos_ws= 1.83/KB 
+eol=49.1% ops=25.2/KB call=11.4/KB dot=13.3/KB weld=24.6/KB u_sc=14.9/KB -> vote=Code
+[17:34:20]   [win 5/5] offset=4700053692 ( 88.3%) len=2000029 | ctrl= 0.0% jsonl=  0.0% ll=  36.5 eos_ws= 2.05/KB 
+eol=49.3% ops=23.9/KB call=11.2/KB dot=11.7/KB weld=22.9/KB u_sc=14.9/KB -> vote=Code
+[17:34:20] 5-window majority decision: Code (Prose=0/5, Code=5/5, Entropic=0/5)
+[pipeline] input:  TrainingCorpus\python_codeparrot.txt (5324943573 bytes, 
+5.32 GB)
+[pipeline] output: scratch\python_codeparrot.denc
+[pipeline] mode:   Code (reason: sample_scan)
+[pipeline] config: chunk=2097152B, lookahead=4096B, workers=8, buffer_slots=64
+
+[pipeline] === ENCODE COMPLETE ===
+[pipeline] time:           2.306s
+[pipeline] input:          5324943573 bytes (5.32 GB)
+[pipeline] output:         5325725841 bytes
+[pipeline] ratio:          1.0001x
+[pipeline] throughput:     2.31 GB/s
+[pipeline] chunks:         2540
+[pipeline] seam_fallbacks: 0 / 2540 (0.0000%)
+[pipeline] tokens:         139108050
+[pipeline] bytes/token:    38.3
+[pipeline] tok/KB:         26.75
+[VERIFY] Running: decode_denc_v17 --verify TrainingCorpus\python_codeparrot.txt scratch\python_codeparrot.denc
+decode_denc_v17.exe : 
+At .\run_v17_suite.ps1:141 char:5
++     & $VerifierExe --verify $VerifyTarget $OutPath 2>&1 | Tee-Object  ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+[    0.6s]    10000000 records |   0.38 GB decoded |  0.59 GB/s | Prose: 0% Code: 100% Entropic: 0% 
+[    1.2s]    20000000 records |   0.76 GB decoded |  0.62 GB/s | Prose: 0% Code: 100% Entropic: 0% 
+[    1.8s]    30000000 records |   1.14 GB decoded |  0.64 GB/s | Prose: 0% Code: 100% Entropic: 0% 
+[    2.4s]    40000000 records |   1.53 GB decoded |  0.64 GB/s | Prose: 0% Code: 100% Entropic: 0% 
+[    2.9s]    50000000 records |   1.91 GB decoded |  0.65 GB/s | Prose: 0% Code: 100% Entropic: 0% 
+[    3.5s]    60000000 records |   2.29 GB decoded |  0.65 GB/s | Prose: 0% Code: 100% Entropic: 0% 
+[    4.1s]    70000000 records |   2.68 GB decoded |  0.65 GB/s | Prose: 0% Code: 100% Entropic: 0% 
+[    4.7s]    80000000 records |   3.06 GB decoded |  0.65 GB/s | Prose: 0% Code: 100% Entropic: 0% 
+[    5.2s]    90000000 records |   3.44 GB decoded |  0.66 GB/s | Prose: 0% Code: 100% Entropic: 0% 
+[    5.8s]   100000000 records |   3.82 GB decoded |  0.66 GB/s | Prose: 0% Code: 100% Entropic: 0% 
+[    6.4s]   110000000 records |   4.21 GB decoded |  0.66 GB/s | Prose: 0% Code: 100% Entropic: 0% 
+[    7.0s]   120000000 records |   4.59 GB decoded |  0.66 GB/s | Prose: 0% Code: 100% Entropic: 0% 
+[    7.5s]   130000000 records |   4.97 GB decoded |  0.66 GB/s | Prose: 0% Code: 100% Entropic: 0% 
+[    8.0s]   139108050 records |   5.32 GB decoded |  0.66 GB/s | Prose: 0% Code: 100% Entropic: 0% 
+
+DENC V17 ��� Decode Stats
+���������������������������������������������������������������������������������������������������������������������������������������������������������
+File: scratch\python_codeparrot.denc
+Records: 139108050
+Payload bytes: 5046728069 (5.05 GB)
+Reconstructed bytes: 5324943573 (5.32 GB)
+Decode time: 8.049s (0.66 GB/s)
+Bytes verdict: PASS ��� lossless
+Format verdict: PASS ��� strict format valid
+
+Mode Distribution:
+ Prose           0   0.0%
+ Code   139108050 100.0%
+ Entropic           0   0.0%
+
+Token Size Histogram:
+ 0 bytes :     21702977
+ 1���16 :     15196043
+ 17���32 :     30154536
+ 33���64 :     49144355
+ 65���128 :     22155336
+ 129���256 :       702406
+ 257���512 :        47635
+ 513���1024 :         4409
+ 1025���2048 :          353
+ 2049���4096 :            0
+ 4097+ :            0
+ Max observed :         2048 bytes
+
+Boundary Counters:
+ Newline boundaries :    139107752
+ Non-newline endings :            0
+ Forced splits :          298
+ Zero-length tokens :     21702977
+���������������������������������������������������������������������������������������������������������������������������������������������������������
+VERIFY BYTES:  PASS (5324943573 bytes matched, sentinel 0xE0 confirmed)
+VERIFY FORMAT: PASS (strict lattice & cap invariants confirmed)
+[PASS] python_codeparrot.txt - VERIFY BYTES: PASS & VERIFY FORMAT: PASS (exit 0)
+[CLEAN] Removed scratch file: scratch\python_codeparrot.denc
+
+--------------------------------------------------------------------------------
+[12/14] CORPUS: fineweb_edu_10gb.txt (10 GB) [SRP=no-srp]
+Input:  TrainingCorpus\fineweb_edu_10gb.txt
+Output: scratch\fineweb_edu_10gb.denc
+--------------------------------------------------------------------------------
+[ENCODE] Running: delta_v17 TrainingCorpus\fineweb_edu_10gb.txt scratch\fineweb_edu_10gb.denc --no-srp -v
+delta_v17.exe : 
+At .\run_v17_suite.ps1:122 char:9
++         & $EncoderExe @EncArgs 2>&1 | Tee-Object -FilePath $LogFile - ...
++         ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+=== Semantic Restoration Protocol (SRP) ===
+File: TrainingCorpus\fineweb_edu_10gb.txt
+Status: PASSTHROUGH (No SRP triggered)
+Raw \n Density: 0.000%
+===========================================
+
+[17:34:31] Ambiguous or forced scan ��� sampling 5 stratified 2 MB windows across 10.74 GB
+[17:34:31]   [win 1/5] offset=631975941 (  5.9%) len=2000328 | ctrl= 0.0% jsonl=  0.0% ll= 215.3 eos_ws= 8.14/KB eol= 
+6.7% ops= 0.9/KB call= 0.1/KB dot= 0.2/KB weld= 0.3/KB u_sc= 0.0/KB -> vote=Prose
+[17:34:31]   [win 2/5] offset=2460349526 ( 22.9%) len=2000062 | ctrl= 0.0% jsonl=  0.0% ll= 202.9 eos_ws= 8.36/KB eol= 
+6.1% ops= 1.0/KB call= 0.1/KB dot= 0.2/KB weld= 0.3/KB u_sc= 0.0/KB -> vote=Prose
+[17:34:31]   [win 3/5] offset=5048063519 ( 47.0%) len=2000395 | ctrl= 0.0% jsonl=  0.1% ll= 234.4 eos_ws= 8.32/KB eol= 
+5.6% ops= 0.6/KB call= 0.0/KB dot= 0.1/KB weld= 0.2/KB u_sc= 0.0/KB -> vote=Prose
+[17:34:31]   [win 4/5] offset=8195152932 ( 76.3%) len=2000189 | ctrl= 0.0% jsonl=  0.0% ll= 252.6 eos_ws= 7.98/KB eol= 
+6.9% ops= 0.7/KB call= 0.0/KB dot= 0.2/KB weld= 0.2/KB u_sc= 0.0/KB -> vote=Prose
+[17:34:31]   [win 5/5] offset=10183859165 ( 94.8%) len=2000134 | ctrl= 0.0% jsonl=  0.0% ll= 207.4 eos_ws= 8.75/KB 
+eol= 6.3% ops= 1.0/KB call= 0.1/KB dot= 0.2/KB weld= 0.2/KB u_sc= 0.1/KB -> vote=Prose
+[17:34:31] 5-window majority decision: Prose (Prose=5/5, Code=0/5, Entropic=0/5)
+[pipeline] input:  TrainingCorpus\fineweb_edu_10gb.txt (10737421948 bytes, 
+10.74 GB)
+[pipeline] output: scratch\fineweb_edu_10gb.denc
+[pipeline] mode:   Prose (reason: sample_scan)
+[pipeline] config: chunk=2097152B, lookahead=4096B, workers=8, buffer_slots=64
+
+[pipeline] === ENCODE COMPLETE ===
+[pipeline] time:           4.449s
+[pipeline] input:          10737421948 bytes (10.74 GB)
+[pipeline] output:         10974206470 bytes
+[pipeline] ratio:          1.0221x
+[pipeline] throughput:     2.41 GB/s
+[pipeline] chunks:         5120
+[pipeline] seam_fallbacks: 6 / 5120 (0.1172%)
+[pipeline] tokens:         102565322
+[pipeline] bytes/token:    104.7
+[pipeline] tok/KB:         9.78
+[VERIFY] Running: decode_denc_v17 --verify TrainingCorpus\fineweb_edu_10gb.txt scratch\fineweb_edu_10gb.denc
+decode_denc_v17.exe : 
+At .\run_v17_suite.ps1:141 char:5
++     & $VerifierExe --verify $VerifyTarget $OutPath 2>&1 | Tee-Object  ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+[    0.8s]    10000000 records |   1.05 GB decoded |  1.34 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[    1.6s]    20000000 records |   2.09 GB decoded |  1.34 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[    2.3s]    30000000 records |   3.13 GB decoded |  1.35 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[    3.1s]    40000000 records |   4.18 GB decoded |  1.34 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[    3.9s]    50000000 records |   5.22 GB decoded |  1.34 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[    4.7s]    60000000 records |   6.27 GB decoded |  1.34 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[    5.5s]    70000000 records |   7.32 GB decoded |  1.34 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[    6.3s]    80000000 records |   8.37 GB decoded |  1.34 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[    7.0s]    90000000 records |   9.41 GB decoded |  1.34 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[    7.8s]   100000000 records |  10.47 GB decoded |  1.34 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[    8.0s]   102565322 records |  10.74 GB decoded |  1.34 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+
+DENC V17 ��� Decode Stats
+���������������������������������������������������������������������������������������������������������������������������������������������������������
+File: scratch\fineweb_edu_10gb.denc
+Records: 102565322
+Payload bytes: 10737421948 (10.74 GB)
+Reconstructed bytes: 10737421948 (10.74 GB)
+Decode time: 8.027s (1.34 GB/s)
+Bytes verdict: PASS ��� lossless
+Format verdict: PASS ��� strict format valid
+
+Mode Distribution:
+ Prose   102565322 100.0%
+ Code           0   0.0%
+ Entropic           0   0.0%
+
+Token Size Histogram:
+ 0 bytes :            0
+ 1���16 :      4947486
+ 17���32 :      9424442
+ 33���64 :     19598082
+ 65���128 :     37406981
+ 129���256 :     27499522
+ 257���512 :      3525476
+ 513���1024 :       149486
+ 1025���2048 :        13846
+ 2049���4096 :            1
+ 4097+ :            0
+ Max observed :         2049 bytes
+
+Boundary Counters:
+ Newline boundaries :            0
+ Non-newline endings :    102563347
+ Forced splits :         1975
+ Zero-length tokens :            0
+���������������������������������������������������������������������������������������������������������������������������������������������������������
+VERIFY BYTES:  PASS (10737421948 bytes matched, sentinel 0xE0 confirmed)
+VERIFY FORMAT: PASS (strict lattice & cap invariants confirmed)
+[PASS] fineweb_edu_10gb.txt - VERIFY BYTES: PASS & VERIFY FORMAT: PASS (exit 0)
+[CLEAN] Removed scratch file: scratch\fineweb_edu_10gb.denc
+
+--------------------------------------------------------------------------------
+[13/14] CORPUS: pg19_full.txt (10.718 GB) [SRP=no-srp]
+Input:  TrainingCorpus\pg19_full.txt
+Output: scratch\pg19_full.denc
+--------------------------------------------------------------------------------
+[ENCODE] Running: delta_v17 TrainingCorpus\pg19_full.txt scratch\pg19_full.denc --no-srp -v
+delta_v17.exe : 
+At .\run_v17_suite.ps1:122 char:9
++         & $EncoderExe @EncArgs 2>&1 | Tee-Object -FilePath $LogFile - ...
++         ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+=== Semantic Restoration Protocol (SRP) ===
+File: TrainingCorpus\pg19_full.txt
+Status: PASSTHROUGH (No SRP triggered)
+Raw \n Density: 0.000%
+===========================================
+
+[17:34:45] Ambiguous or forced scan ��� sampling 5 stratified 2 MB windows across 11.51 GB
+[17:34:45]   [win 1/5] offset=739246140 (  6.4%) len=2000021 | ctrl= 0.0% jsonl=  0.1% ll=  48.2 eos_ws=10.58/KB eol= 
+2.2% ops= 0.3/KB call= 0.0/KB dot= 0.0/KB weld= 0.0/KB u_sc= 0.0/KB -> vote=Prose
+[17:34:45]   [win 2/5] offset=3616666361 ( 31.4%) len=2000027 | ctrl= 0.0% jsonl=  0.1% ll=  49.8 eos_ws=10.70/KB eol= 
+1.8% ops= 0.4/KB call= 0.0/KB dot= 0.0/KB weld= 0.0/KB u_sc= 0.0/KB -> vote=Prose
+[17:34:45]   [win 3/5] offset=5645088126 ( 49.1%) len=2000044 | ctrl= 0.0% jsonl=  0.1% ll=  54.9 eos_ws= 7.63/KB eol= 
+2.4% ops= 0.3/KB call= 0.0/KB dot= 0.0/KB weld= 0.1/KB u_sc= 0.0/KB -> vote=Prose
+[17:34:45]   [win 4/5] offset=8555788324 ( 74.3%) len=2000046 | ctrl= 0.0% jsonl=  0.6% ll=  49.8 eos_ws= 9.20/KB eol= 
+2.2% ops= 2.4/KB call= 0.0/KB dot= 0.4/KB weld= 0.4/KB u_sc= 0.0/KB -> vote=Prose
+[17:34:45]   [win 5/5] offset=9990875844 ( 86.8%) len=2000069 | ctrl= 0.0% jsonl=  0.2% ll=  56.8 eos_ws= 7.23/KB eol= 
+2.0% ops= 0.6/KB call= 0.0/KB dot= 0.0/KB weld= 0.1/KB u_sc= 0.0/KB -> vote=Prose
+[17:34:45] 5-window majority decision: Prose (Prose=5/5, Code=0/5, Entropic=0/5)
+[pipeline] input:  TrainingCorpus\pg19_full.txt (11508800876 bytes, 11.51 
+GB)
+[pipeline] output: scratch\pg19_full.denc
+[pipeline] mode:   Prose (reason: sample_scan)
+[pipeline] config: chunk=2097152B, lookahead=4096B, workers=8, buffer_slots=64
+
+[pipeline] === ENCODE COMPLETE ===
+[pipeline] time:           5.343s
+[pipeline] input:          11508800876 bytes (11.51 GB)
+[pipeline] output:         11761537550 bytes
+[pipeline] ratio:          1.0220x
+[pipeline] throughput:     2.15 GB/s
+[pipeline] chunks:         5488
+[pipeline] seam_fallbacks: 3 / 5488 (0.0547%)
+[pipeline] tokens:         110323554
+[pipeline] bytes/token:    104.3
+[pipeline] tok/KB:         9.82
+[VERIFY] Running: decode_denc_v17 --verify TrainingCorpus\pg19_full.txt scratch\pg19_full.denc
+decode_denc_v17.exe : 
+At .\run_v17_suite.ps1:141 char:5
++     & $VerifierExe --verify $VerifyTarget $OutPath 2>&1 | Tee-Object  ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+[    0.8s]    10000000 records |   1.04 GB decoded |  1.32 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[    1.5s]    20000000 records |   2.05 GB decoded |  1.32 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[    2.3s]    30000000 records |   3.02 GB decoded |  1.32 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[    3.1s]    40000000 records |   4.06 GB decoded |  1.33 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[    3.8s]    50000000 records |   5.12 GB decoded |  1.33 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[    4.6s]    60000000 records |   6.19 GB decoded |  1.34 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[    5.4s]    70000000 records |   7.24 GB decoded |  1.34 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[    6.2s]    80000000 records |   8.31 GB decoded |  1.34 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[    7.0s]    90000000 records |   9.37 GB decoded |  1.33 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[    7.8s]   100000000 records |  10.43 GB decoded |  1.33 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[    8.6s]   110000000 records |  11.48 GB decoded |  1.33 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[    8.6s]   110323554 records |  11.51 GB decoded |  1.33 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+
+DENC V17 ��� Decode Stats
+���������������������������������������������������������������������������������������������������������������������������������������������������������
+File: scratch\pg19_full.denc
+Records: 110323554
+Payload bytes: 11508800876 (11.51 GB)
+Reconstructed bytes: 11508800876 (11.51 GB)
+Decode time: 8.627s (1.33 GB/s)
+Bytes verdict: PASS ��� lossless
+Format verdict: PASS ��� strict format valid
+
+Mode Distribution:
+ Prose   110323554 100.0%
+ Code           0   0.0%
+ Entropic           0   0.0%
+
+Token Size Histogram:
+ 0 bytes :            0
+ 1���16 :      8651307
+ 17���32 :     12819632
+ 33���64 :     27844614
+ 65���128 :     29263518
+ 129���256 :     24126021
+ 257���512 :      6939524
+ 513���1024 :       626013
+ 1025���2048 :        52915
+ 2049���4096 :           10
+ 4097+ :            0
+ Max observed :         2051 bytes
+
+Boundary Counters:
+ Newline boundaries :            0
+ Non-newline endings :    110312524
+ Forced splits :        11030
+ Zero-length tokens :            0
+���������������������������������������������������������������������������������������������������������������������������������������������������������
+VERIFY BYTES:  PASS (11508800876 bytes matched, sentinel 0xE0 confirmed)
+VERIFY FORMAT: PASS (strict lattice & cap invariants confirmed)
+[PASS] pg19_full.txt - VERIFY BYTES: PASS & VERIFY FORMAT: PASS (exit 0)
+[CLEAN] Removed scratch file: scratch\pg19_full.denc
+
+--------------------------------------------------------------------------------
+[14/14] CORPUS: gutenberg_raw_hardwrapped.txt (27.98 GB) [SRP=no-srp]
+Input:  TrainingCorpus\gutenberg_raw_hardwrapped.txt
+Output: scratch\gutenberg_raw_hardwrapped.denc
+--------------------------------------------------------------------------------
+[ENCODE] Running: delta_v17 TrainingCorpus\gutenberg_raw_hardwrapped.txt scratch\gutenberg_raw_hardwrapped.denc --no-srp -v
+delta_v17.exe : 
+At .\run_v17_suite.ps1:122 char:9
++         & $EncoderExe @EncArgs 2>&1 | Tee-Object -FilePath $LogFile - ...
++         ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+=== Semantic Restoration Protocol (SRP) ===
+File: TrainingCorpus\gutenberg_raw_hardwrapped.txt
+Status: PASSTHROUGH (No SRP triggered)
+Raw \n Density: 0.000%
+===========================================
+
+[17:35:01] Ambiguous or forced scan ��� sampling 5 stratified 2 MB windows across 30.04 GB
+[17:35:01]   [win 1/5] offset=5458567231 ( 18.2%) len=2000011 | ctrl= 0.0% jsonl=  0.0% ll=  45.6 eos_ws=10.36/KB eol= 
+1.8% ops= 0.0/KB call= 0.0/KB dot= 0.1/KB weld= 0.1/KB u_sc= 0.0/KB -> vote=Prose
+[17:35:01]   [win 2/5] offset=10284045718 ( 34.2%) len=2000013 | ctrl= 0.0% jsonl=  0.7% ll=  57.1 eos_ws= 7.20/KB 
+eol= 2.4% ops= 0.5/KB call= 0.0/KB dot= 0.1/KB weld= 0.1/KB u_sc= 0.0/KB -> vote=Prose
+[17:35:01]   [win 3/5] offset=12931369721 ( 43.0%) len=2000073 | ctrl= 0.0% jsonl=  1.9% ll=  56.8 eos_ws= 7.86/KB 
+eol=15.4% ops= 3.3/KB call= 0.0/KB dot= 0.1/KB weld= 0.1/KB u_sc= 0.0/KB -> vote=Prose
+[17:35:01]   [win 4/5] offset=22323245174 ( 74.3%) len=2000028 | ctrl= 0.0% jsonl=  0.1% ll=  55.2 eos_ws= 7.14/KB 
+eol= 2.5% ops= 0.7/KB call= 0.0/KB dot= 0.1/KB weld= 0.2/KB u_sc= 0.0/KB -> vote=Prose
+[17:35:01]   [win 5/5] offset=26827519488 ( 89.3%) len=2000053 | ctrl= 0.0% jsonl=  0.3% ll=  56.2 eos_ws= 6.59/KB 
+eol= 2.8% ops= 3.1/KB call= 0.0/KB dot= 0.1/KB weld= 0.1/KB u_sc= 0.0/KB -> vote=Prose
+[17:35:01] 5-window majority decision: Prose (Prose=5/5, Code=0/5, Entropic=0/5)
+[pipeline] input:  TrainingCorpus\gutenberg_raw_hardwrapped.txt 
+(30043798380 bytes, 30.04 GB)
+[pipeline] output: scratch\gutenberg_raw_hardwrapped.denc
+[pipeline] mode:   Prose (reason: sample_scan)
+[pipeline] config: chunk=2097152B, lookahead=4096B, workers=8, buffer_slots=64
+
+[pipeline] === ENCODE COMPLETE ===
+[pipeline] time:           12.611s
+[pipeline] input:          30043798380 bytes (30.04 GB)
+[pipeline] output:         30698197935 bytes
+[pipeline] ratio:          1.0218x
+[pipeline] throughput:     2.38 GB/s
+[pipeline] chunks:         14326
+[pipeline] seam_fallbacks: 43 / 14326 (0.3002%)
+[pipeline] tokens:         285534756
+[pipeline] bytes/token:    105.2
+[pipeline] tok/KB:         9.73
+[VERIFY] Running: decode_denc_v17 --verify TrainingCorpus\gutenberg_raw_hardwrapped.txt scratch\gutenberg_raw_hardwrapped.denc
+decode_denc_v17.exe : 
+At .\run_v17_suite.ps1:141 char:5
++     & $VerifierExe --verify $VerifyTarget $OutPath 2>&1 | Tee-Object  ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+[    0.7s]    10000000 records |   0.93 GB decoded |  1.35 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[    1.4s]    20000000 records |   2.00 GB decoded |  1.40 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[    2.2s]    30000000 records |   3.10 GB decoded |  1.43 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[    2.9s]    40000000 records |   4.17 GB decoded |  1.44 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[    3.5s]    50000000 records |   5.02 GB decoded |  1.41 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[    4.3s]    60000000 records |   6.11 GB decoded |  1.43 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[    5.0s]    70000000 records |   7.18 GB decoded |  1.43 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[    5.8s]    80000000 records |   8.26 GB decoded |  1.43 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[    6.5s]    90000000 records |   9.38 GB decoded |  1.44 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[    7.2s]   100000000 records |  10.43 GB decoded |  1.45 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[    7.9s]   110000000 records |  11.42 GB decoded |  1.44 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[    8.6s]   120000000 records |  12.44 GB decoded |  1.44 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[    9.4s]   130000000 records |  13.50 GB decoded |  1.44 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[   10.1s]   140000000 records |  14.60 GB decoded |  1.44 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[   10.9s]   150000000 records |  15.70 GB decoded |  1.45 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[   11.6s]   160000000 records |  16.76 GB decoded |  1.45 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[   12.3s]   170000000 records |  17.85 GB decoded |  1.45 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[   13.1s]   180000000 records |  18.92 GB decoded |  1.45 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[   13.8s]   190000000 records |  19.96 GB decoded |  1.45 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[   14.5s]   200000000 records |  21.05 GB decoded |  1.46 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[   15.1s]   210000000 records |  22.12 GB decoded |  1.46 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[   15.8s]   220000000 records |  23.18 GB decoded |  1.46 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[   16.5s]   230000000 records |  24.22 GB decoded |  1.47 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[   17.2s]   240000000 records |  25.29 GB decoded |  1.47 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[   17.9s]   250000000 records |  26.35 GB decoded |  1.47 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[   18.6s]   260000000 records |  27.39 GB decoded |  1.47 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[   19.3s]   270000000 records |  28.45 GB decoded |  1.48 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[   20.0s]   280000000 records |  29.48 GB decoded |  1.48 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+[   20.4s]   285534756 records |  30.04 GB decoded |  1.47 GB/s | Prose: 100% Code: 0% Entropic: 0% 
+
+DENC V17 ��� Decode Stats
+���������������������������������������������������������������������������������������������������������������������������������������������������������
+File: scratch\gutenberg_raw_hardwrapped.denc
+Records: 285534756
+Payload bytes: 30043798380 (30.04 GB)
+Reconstructed bytes: 30043798380 (30.04 GB)
+Decode time: 20.371s (1.47 GB/s)
+Bytes verdict: PASS ��� lossless
+Format verdict: PASS ��� strict format valid
+
+Mode Distribution:
+ Prose   285534756 100.0%
+ Code           0   0.0%
+ Entropic           0   0.0%
+
+Token Size Histogram:
+ 0 bytes :            0
+ 1���16 :     23525434
+ 17���32 :     34440875
+ 33���64 :     70414335
+ 65���128 :     74736472
+ 129���256 :     61689357
+ 257���512 :     18697533
+ 513���1024 :      1830278
+ 1025���2048 :       200387
+ 2049���4096 :           85
+ 4097+ :            0
+ Max observed :         2064 bytes
+
+Boundary Counters:
+ Newline boundaries :            0
+ Non-newline endings :    285478384
+ Forced splits :        56372
+ Zero-length tokens :            0
+���������������������������������������������������������������������������������������������������������������������������������������������������������
+VERIFY BYTES:  PASS (30043798380 bytes matched, sentinel 0xE0 confirmed)
+VERIFY FORMAT: PASS (strict lattice & cap invariants confirmed)
+[PASS] gutenberg_raw_hardwrapped.txt - VERIFY BYTES: PASS & VERIFY FORMAT: PASS (exit 0)
+[CLEAN] Removed scratch file: scratch\gutenberg_raw_hardwrapped.denc
+
+================================================================================
+DELTA V17 FULL SUITE COMPLETE - 14 / 14 PASSED (100% LOSSLESS)
+Finished: 2026-12-16 12:35:38 (Total elapsed: 285.3s)
+Log saved to: .\v17_suite_log.txt
+================================================================================

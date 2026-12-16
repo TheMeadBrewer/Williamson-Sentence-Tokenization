@@ -1,0 +1,11 @@
+[package]
+name = "denc_verifiers_v17"
+version = "0.1.0"
+edition = "2021"
+description = "Zero-dependency independent DENC v17 verifiers and stream analyzers (Ledger A7)"
+
+# COMPILER-ENFORCED INDEPENDENCE (Ledger A7):
+# [dependencies] MUST remain completely empty.
+# Neither decode_denc_v17 nor verify_denc_v17 may import any type, constant,
+# or function from the delta_v17 encoder crate.
+[dependencies]

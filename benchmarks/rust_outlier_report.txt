@@ -1,0 +1,33 @@
+Total lines in file: 7,262,668
+Lines > 2,048 chars: 4,012 (14,221,782 chars total)
+
+Top 10 longest lines by character length:
+  len=  400,019 | line=5167304  | head='fn main() { b"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+  len=  400,019 | line=7066387  | head='fn main() { b"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+  len=  400,018 | line=5167311  | head='fn main() { "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+  len=  400,018 | line=7066394  | head='fn main() { "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+  len=   57,157 | line=5119344  | head="            '\\u{0300}', '\\u{0301}', '\\u{0302}', '\\u{0303}', '\\u{0304}', '\\u{0305"
+  len=   57,157 | line=7018427  | head="            '\\u{0300}', '\\u{0301}', '\\u{0302}', '\\u{0303}', '\\u{0304}', '\\u{0305"
+  len=   48,109 | line=5119334  | head="             '\\u{01BB}', '\\u{01C0}', '\\u{01C1}', '\\u{01C2}', '\\u{01C3}', '\\u{029"
+  len=   48,109 | line=7018417  | head="             '\\u{01BB}', '\\u{01C0}', '\\u{01C1}', '\\u{01C2}', '\\u{01C3}', '\\u{029"
+  len=   39,922 | line=4776537  | head='#![doc(html_logo_url = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAsgAAANcCA'
+  len=   39,922 | line=6675620  | head='#![doc(html_logo_url = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAsgAAANcCA'
+
+8-thread wall time on >2,048-char lines alone: 100.40s (sum of thread CPU times: 410.05s) vs. 227.49s full-file run
+
+Top 15 slowest lines in tiktoken (o200k_base):
+   100.40s | line=7066387  | chars=  400,019 | toks= 50,008 | head='fn main() { b"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx' | mid='xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+   100.40s | line=5167304  | chars=  400,019 | toks= 50,008 | head='fn main() { b"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx' | mid='xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+   100.31s | line=7066394  | chars=  400,018 | toks= 50,007 | head='fn main() { "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx' | mid='xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+   100.24s | line=5167311  | chars=  400,018 | toks= 50,007 | head='fn main() { "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx' | mid='xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+     0.23s | line=5251537  | chars=   32,764 | toks=    516 | head='todo!()///////////////////////////////////////////////////////////////' | mid='////////////////////////////////////////'
+     0.22s | line=7150620  | chars=   32,764 | toks=    516 | head='todo!()///////////////////////////////////////////////////////////////' | mid='////////////////////////////////////////'
+     0.02s | line=7018427  | chars=   57,157 | toks= 31,000 | head="            '\\u{0300}', '\\u{0301}', '\\u{0302}', '\\u{0303}', '\\u{0304}'" | mid="305}', '\\u{1306}', '\\u{1307}', '\\u{1308}"
+     0.02s | line=5119344  | chars=   57,157 | toks= 31,000 | head="            '\\u{0300}', '\\u{0301}', '\\u{0302}', '\\u{0303}', '\\u{0304}'" | mid="305}', '\\u{1306}', '\\u{1307}', '\\u{1308}"
+     0.01s | line=5119334  | chars=   48,109 | toks= 26,061 | head="             '\\u{01BB}', '\\u{01C0}', '\\u{01C1}', '\\u{01C2}', '\\u{01C3}" | mid="4C2}', '\\u{14C3}', '\\u{14C4}', '\\u{14C5}"
+     0.01s | line=7018417  | chars=   48,109 | toks= 26,061 | head="             '\\u{01BB}', '\\u{01C0}', '\\u{01C1}', '\\u{01C2}', '\\u{01C3}" | mid="4C2}', '\\u{14C3}', '\\u{14C4}', '\\u{14C5}"
+     0.01s | line=4776537  | chars=   39,922 | toks= 27,177 | head='#![doc(html_logo_url = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAA' | mid='LCfNa6up5l9H7iXLsRkUp3lLHJCSiiiCLN6mSfmY'
+     0.01s | line=6675620  | chars=   39,922 | toks= 27,177 | head='#![doc(html_logo_url = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAA' | mid='LCfNa6up5l9H7iXLsRkUp3lLHJCSiiiCLN6mSfmY'
+     0.01s | line=7071387  | chars=    3,552 | toks=     33 | head='                                                                      ' | mid='                                        '
+     0.01s | line=7071622  | chars=    6,014 | toks=    535 | head='                                                                      ' | mid='                                        '
+     0.00s | line=7071611  | chars=    4,000 | toks=     37 | head='                                                                      ' | mid='                                        '

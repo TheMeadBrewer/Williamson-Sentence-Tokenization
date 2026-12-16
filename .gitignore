@@ -1,0 +1,6 @@
+target/
+scratch/
+TrainingCorpus/
+*.denc
+*.tmp
+local_suite_log.txt

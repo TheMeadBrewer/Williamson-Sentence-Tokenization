@@ -1,0 +1,13 @@
+[package]
+name = "delta_v17"
+version = "0.1.0"
+edition = "2021"
+default-run = "delta_v17"
+
+[dependencies]
+crossbeam = "0.8"
+crossbeam-utils = "0.8"
+memmap2 = "0.9"
+memchr = "2"
+serde_json = "1"
+sha2 = "0.10"
